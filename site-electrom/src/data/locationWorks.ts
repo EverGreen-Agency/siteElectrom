@@ -87,15 +87,22 @@ export function getAllCitiesWithWorks(): CityWorkItem[] {
   return Array.from(cityMap.values());
 }
 
+/** Obras de energia (solar e instalações elétricas) entregues na cidade. */
+export function countEnergyWorks(city: CityWorkItem | undefined): number {
+  return (city?.categories.Solar ?? 0) + (city?.categories.Elétrica ?? 0);
+}
+
 /**
- * Retorna as principais cidades em volume de projetos executados para estratégias de pSEO
+ * Cidades cuja página pode ser indexada pelo Google.
+ *
+ * A maior parte das obras antigas é de reservatórios de água. Uma página que oferece engenharia
+ * elétrica sem nenhuma obra de energia para mostrar é conteúdo de fachada ("doorway page") e
+ * prejudica o domínio inteiro, por isso fica acessível pelo mapa, mas fora do índice e do sitemap.
  */
-export function getTopCitiesForPSEO(limit = 20): CityWorkItem[] {
-  const all = getAllCitiesWithWorks();
-  return all
-    .filter((c) => c.totalWorks >= 1)
-    .sort((a, b) => b.totalWorks - a.totalWorks)
-    .slice(0, limit);
+export function getIndexableCities(): CityWorkItem[] {
+  return getAllCitiesWithWorks()
+    .filter((city) => countEnergyWorks(city) > 0)
+    .sort((a, b) => countEnergyWorks(b) - countEnergyWorks(a));
 }
 
 /**

@@ -4,7 +4,6 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { blogPostsData } from '../data/blogPosts'
 
 export interface BlogPost {
   id: number | string
@@ -14,21 +13,8 @@ export interface BlogPost {
   excerpt: string
   img: string
   readTime: string
-  featured: boolean
   slug: string
 }
-
-const staticPreviewPosts: BlogPost[] = blogPostsData.slice(0, 3).map((item, idx) => ({
-  id: item.id,
-  title: item.title,
-  category: item.category.name,
-  date: item.date,
-  excerpt: item.excerpt,
-  img: item.image,
-  readTime: item.readTime,
-  featured: idx === 0,
-  slug: item.slug
-}));
 
 interface BlogCardProps {
   post: BlogPost
@@ -64,7 +50,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, index }) => {
             <span>{post.readTime}</span>
           </div>
 
-          <h3 className="text-lg font-bold text-white group-hover:text-brand-blue transition-colors duration-300 line-clamp-2 mb-2 leading-snug">
+          <h3 className="text-lg font-bold text-white group-hover:text-brand-blue transition-colors duration-300 line-clamp-3 mb-2 leading-snug">
             {post.title}
           </h3>
 
@@ -89,9 +75,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, index }) => {
   )
 }
 
-export default function BlogPreview() {
-  const posts = staticPreviewPosts;
-
+export default function BlogPreview({ posts }: { posts: BlogPost[] }) {
   return (
     <section className="py-24 bg-brand-petrol border-t border-white/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">

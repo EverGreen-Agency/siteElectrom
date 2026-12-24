@@ -15,11 +15,25 @@ import {
   FaBuilding 
 } from 'react-icons/fa';
 import { 
-  getTopCitiesForPSEO, 
-  getCityBySlug, 
-  getAllCitiesWithWorks 
+  countEnergyWorks,
+  getIndexableCities,
+  getCityBySlug,
+  type CityWorkItem
 } from '../../../data/locationWorks';
 import { companyData } from '../../../data/companyData';
+import { DEFAULT_OG_IMAGE, SITE_URL } from '@/data/site';
+import { ORGANIZATION_ID } from '@/data/structuredData';
+
+type CategoryKey = keyof CityWorkItem['categories'];
+
+/** Uma entrada por categoria do acervo: a soma mostrada precisa bater com o total da cidade. */
+const CATEGORY_LABELS: Record<CategoryKey, { name: string; icon: React.ReactNode }> = {
+  Solar: { name: 'Energia Solar', icon: <FaSolarPanel className="text-brand-gold text-xl shrink-0" /> },
+  Elétrica: { name: 'Instalações Elétricas', icon: <FaBolt className="text-brand-cyan text-xl shrink-0" /> },
+  Caldeiraria: { name: 'Caldeiraria & Tanques', icon: <FaIndustry className="text-[#10B981] text-xl shrink-0" /> },
+  'Gerenciamento de Obras': { name: 'Gerenciamento de Obras', icon: <FaWrench className="text-brand-blue text-xl shrink-0" /> },
+  Outros: { name: 'Outros serviços', icon: <FaBuilding className="text-gray-400 text-xl shrink-0" /> },
+};
 
 interface PageProps {
   params: Promise<{
@@ -30,10 +44,7 @@ interface PageProps {
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const topCities = getTopCitiesForPSEO(50);
-  return topCities.map((city) => ({
-    cidade: city.slug,
-  }));
+  return getIndexableCities().map((city) => ({ cidade: city.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -42,27 +53,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!cityData) {
     return {
-      title: 'Obras de Engenharia | ElectROM',
+      title: 'Obras de Engenharia',
       description: 'Projetos e obras de engenharia elétrica e infraestrutura pelo Brasil.',
     };
   }
 
-  const title = `Engenharia Elétrica e Energia Solar em ${cityData.city} - ${cityData.state} | ElectROM`;
-  const description = `Projetos de engenharia elétrica, usinas solares fotovoltaicas, subestações e infraestrutura industrial em ${cityData.city} (${cityData.state}). Mais de ${cityData.totalWorks} obras e projetos homologados.`;
+  const title = `Engenharia elétrica em ${cityData.city} (${cityData.state}) | ElectROM`;
+  const energyWorks = countEnergyWorks(cityData);
+  const description = `Obras da ElectROM em ${cityData.city} (${cityData.state}): ${cityData.totalWorks} entregues${energyWorks > 0 ? `, ${energyWorks} de energia solar e instalações elétricas` : ''}. Veja escopo, potência e ano, e peça um diagnóstico.`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
+    robots: energyWorks > 0 ? undefined : { index: false, follow: true },
     alternates: {
-      canonical: `https://electrom.eng.br/obras/${cityData.slug}`,
+      canonical: `${SITE_URL}/obras/${cityData.slug}`,
     },
     openGraph: {
       title,
       description,
-      url: `https://electrom.eng.br/obras/${cityData.slug}`,
+      url: `${SITE_URL}/obras/${cityData.slug}`,
       siteName: 'ElectROM Engenharia',
       locale: 'pt_BR',
       type: 'website',
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -75,40 +89,31 @@ export default async function CityWorkPage({ params }: PageProps) {
     notFound();
   }
 
-  const allCities = getAllCitiesWithWorks();
-  const nearbyCities = allCities
-    .filter((c) => c.slug !== cityData.slug && (c.state === cityData.state || c.totalWorks >= 5))
+  const nearbyCities = getIndexableCities()
+    .filter((city) => city.slug !== cityData.slug)
     .slice(0, 8);
 
   const whatsappText = `Olá! Gostaria de consultar sobre projetos de engenharia elétrica e solar para a região de ${cityData.city} - ${cityData.state}.`;
   const whatsappUrl = `https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
 
-  const localBusinessJsonLd = {
+  const energyWorks = countEnergyWorks(cityData);
+  const worksSummary =
+    energyWorks === 0 ? '' : energyWorks === cityData.totalWorks
+      ? ' de energia solar e instalações elétricas'
+      : `, sendo ${energyWorks} de energia solar e instalações elétricas`;
+
+  const serviceJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: `ElectROM Engenharia - ${cityData.city}`,
-    description: `Engenharia elétrica, solar fotovoltaica e infraestrutura de média e baixa tensão em ${cityData.city} - ${cityData.state}.`,
-    url: `https://electrom.eng.br/obras/${cityData.slug}`,
-    telephone: companyData.phone,
-    email: companyData.email,
+    '@type': 'Service',
+    name: `Engenharia elétrica e energia solar em ${cityData.city}`,
+    serviceType: 'Engenharia elétrica e energia solar',
+    url: `${SITE_URL}/obras/${cityData.slug}`,
+    provider: { '@id': ORGANIZATION_ID },
     areaServed: {
       '@type': 'City',
       name: cityData.city,
-      addressRegion: cityData.state,
-      addressCountry: 'BR',
+      containedInPlace: { '@type': 'State', name: cityData.state },
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: cityData.coords[0],
-      longitude: cityData.coords[1],
-    },
-    knowsAbout: [
-      'Energia Solar Fotovoltaica',
-      'Cabines Primárias e Subestações',
-      'Eficiência Energética Industrial',
-      'Mercado Livre de Energia',
-      'Gerenciamento de Obras Turnkey',
-    ],
   };
 
   const breadcrumbJsonLd = {
@@ -119,52 +124,33 @@ export default async function CityWorkPage({ params }: PageProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Início',
-        item: 'https://electrom.eng.br',
+        item: SITE_URL,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Obras Regionais',
-        item: 'https://electrom.eng.br/#presenca',
+        item: `${SITE_URL}/#presenca`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: `${cityData.city} (${cityData.state})`,
-        item: `https://electrom.eng.br/obras/${cityData.slug}`,
+        item: `${SITE_URL}/obras/${cityData.slug}`,
       },
     ],
   };
 
-  const categories = [
-    {
-      name: 'Energia Solar',
-      count: cityData.categories?.Solar || 0,
-      icon: <FaSolarPanel className="text-brand-gold text-xl" />,
-    },
-    {
-      name: 'Instalações Elétricas',
-      count: cityData.categories?.Elétrica || 0,
-      icon: <FaBolt className="text-brand-cyan text-xl" />,
-    },
-    {
-      name: 'Caldeiraria & Tanques',
-      count: cityData.categories?.Caldeiraria || 0,
-      icon: <FaIndustry className="text-[#10B981] text-xl" />,
-    },
-    {
-      name: 'Gerenciamento de Obras',
-      count: cityData.categories?.['Gerenciamento de Obras'] || 0,
-      icon: <FaWrench className="text-brand-blue text-xl" />,
-    },
-  ];
+  const categories = Object.entries(CATEGORY_LABELS)
+    .map(([key, label]) => ({ ...label, count: cityData.categories[key as CategoryKey] ?? 0 }))
+    .filter((category) => category.count > 0);
 
   return (
     <div className="min-h-screen bg-brand-petrol text-white relative overflow-hidden pb-24">
       {/* Schemas JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
       <script
         type="application/ld+json"
@@ -200,7 +186,7 @@ export default async function CityWorkPage({ params }: PageProps) {
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 w-fit mb-6">
             <FaMapMarkerAlt className="text-brand-cyan text-xs" />
             <span className="text-[10px] font-mono tracking-widest uppercase text-brand-cyan font-bold">
-              POLO INDUSTRIAL // {cityData.city.toUpperCase()} - {cityData.state}
+              OBRAS ENTREGUES // {cityData.city.toUpperCase()} - {cityData.state}
             </span>
           </div>
 
@@ -214,9 +200,10 @@ export default async function CityWorkPage({ params }: PageProps) {
               </h1>
 
               <p className="text-base sm:text-lg text-gray-300 font-light leading-relaxed max-w-3xl border-l-2 border-brand-cyan pl-4 py-1">
-                Com um histórico técnico consolidado de{' '}
-                <strong className="text-white font-semibold">{cityData.totalWorks} {cityData.totalWorks === 1 ? 'projeto homologado' : 'projetos e obras homologadas'}</strong>{' '}
-                na região de {cityData.city} ({cityData.state}), a ElectROM Engenharia entrega soluções turnkey de média e baixa tensão, subestações, energia solar e eficiência energética com rigor regulatório pleno e ART do CREA.
+                A ElectROM já entregou{' '}
+                <strong className="text-white font-semibold">{cityData.totalWorks} {cityData.totalWorks === 1 ? 'obra' : 'obras'}</strong>{' '}
+                em {cityData.city} ({cityData.state})
+                {worksSummary}. Abaixo estão os registros do nosso acervo, com escopo, potência e ano. Projetamos e executamos usinas solares, cabines primárias e instalações de média e baixa tensão com ART registrada no CREA.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-4">
@@ -243,7 +230,7 @@ export default async function CityWorkPage({ params }: PageProps) {
             {/* Quick Metrics Card */}
             <div className="lg:col-span-4 glass-card p-6 rounded-2xl border-white/10 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/5">
-                <span className="text-xs font-mono text-gray-400 uppercase tracking-wider">Volume Regional</span>
+                <span className="text-xs font-mono text-gray-400 uppercase tracking-wider">Obras entregues</span>
                 <span className="text-2xl font-bold font-mono text-brand-cyan">{cityData.totalWorks}</span>
               </div>
 
@@ -253,8 +240,8 @@ export default async function CityWorkPage({ params }: PageProps) {
                   {categories.map((cat, idx) => (
                     <div key={idx} className="p-2.5 rounded-lg bg-white/[0.02] border border-white/5 flex items-center gap-2">
                       {cat.icon}
-                      <div>
-                        <span className="text-[10px] text-gray-400 block truncate">{cat.name}</span>
+                      <div className="min-w-0">
+                        <span className="text-[10px] text-gray-400 block leading-tight">{cat.name}</span>
                         <span className="text-xs font-bold text-white font-mono">{cat.count}</span>
                       </div>
                     </div>
@@ -263,7 +250,7 @@ export default async function CityWorkPage({ params }: PageProps) {
               </div>
 
               <div className="p-3 bg-brand-blue/10 border border-brand-blue/20 rounded-xl text-xs text-brand-blue font-mono">
-                ✓ Cobertura técnica integral com atendimento presencial de engenharia.
+                ✓ Visita técnica e projeto com engenheiro responsável.
               </div>
             </div>
           </div>
@@ -275,13 +262,13 @@ export default async function CityWorkPage({ params }: PageProps) {
         <section className="max-w-6xl mx-auto px-6 md:px-8 py-16 relative z-10">
           <div className="space-y-2 mb-10">
             <span className="text-[10px] font-mono tracking-widest text-brand-cyan uppercase font-bold flex items-center gap-1.5">
-              <FaBuilding /> Acervo Técnico Comprovado
+              <FaBuilding /> Acervo de Obras
             </span>
             <h2 className="text-2xl md:text-3xl font-display font-bold text-white">
               Obras e Clientes Atendidos em {cityData.city}
             </h2>
             <p className="text-sm text-gray-400 font-light max-w-2xl">
-              Projetos reais com comprovação de entrega técnica, montagem e documentação aprovada.
+              Registros do nosso controle interno de obras. O nome de clientes residenciais é preservado.
             </p>
           </div>
 
@@ -315,7 +302,7 @@ export default async function CityWorkPage({ params }: PageProps) {
 
                 <div className="pt-3 border-t border-white/5 flex items-center gap-2 text-[10px] font-mono text-[#10B981]">
                   <FaCheckCircle className="text-xs" />
-                  <span>Obra Concluída &amp; Homologada</span>
+                  <span>Obra entregue</span>
                 </div>
               </div>
             ))}
@@ -349,7 +336,7 @@ export default async function CityWorkPage({ params }: PageProps) {
               Usinas Solares Fotovoltaicas
             </h3>
             <p className="text-xs text-gray-400 font-light leading-relaxed">
-              Autonomia energética e redução de até 95% na fatura com usinas em solo ou cobertura.
+              Usinas em telhado, laje ou solo, do estudo de viabilidade à conexão com a distribuidora.
             </p>
             <span className="text-xs font-mono text-brand-cyan flex items-center gap-1 group-hover:translate-x-1 transition-transform">
               Ver Detalhes da Solução →
@@ -367,7 +354,7 @@ export default async function CityWorkPage({ params }: PageProps) {
               Cabines Primárias &amp; Média Tensão
             </h3>
             <p className="text-xs text-gray-400 font-light leading-relaxed">
-              Subestações homologadas junto à distribuidora, laudos SPDA NBR 5419 e NR-10.
+              Projeto aprovado na distribuidora, montagem, manutenção preventiva e laudos de SPDA e NR-10.
             </p>
             <span className="text-xs font-mono text-brand-cyan flex items-center gap-1 group-hover:translate-x-1 transition-transform">
               Ver Detalhes da Solução →
@@ -385,7 +372,7 @@ export default async function CityWorkPage({ params }: PageProps) {
               Mercado Livre de Energia (ACL)
             </h3>
             <p className="text-xs text-gray-400 font-light leading-relaxed">
-              Migração completa sem CAPEX de usina, reduzindo tarifas em até 35% imediatamente.
+              Simulação com 12 meses de faturas, comparação de propostas e acompanhamento da migração.
             </p>
             <span className="text-xs font-mono text-brand-cyan flex items-center gap-1 group-hover:translate-x-1 transition-transform">
               Ver Detalhes da Solução →
@@ -399,7 +386,7 @@ export default async function CityWorkPage({ params }: PageProps) {
         <section className="max-w-6xl mx-auto px-6 md:px-8 py-10 relative z-10 border-t border-white/5">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
             <span className="text-xs font-mono uppercase tracking-widest text-gray-400 font-bold">
-              Outros Polos com Obras Concluídas:
+              Outras cidades com obras de energia:
             </span>
             <Link href="/" className="text-xs font-mono text-brand-blue hover:text-white uppercase transition-colors">
               Ver Mapa Geral →
@@ -414,7 +401,7 @@ export default async function CityWorkPage({ params }: PageProps) {
                 className="px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/5 hover:border-brand-cyan/40 hover:bg-white/[0.06] text-xs font-mono text-gray-300 hover:text-white transition-all flex items-center gap-2"
               >
                 <FaMapMarkerAlt className="text-brand-cyan text-[10px]" />
-                <span>{nc.city} ({nc.totalWorks})</span>
+                <span>{nc.city} ({countEnergyWorks(nc)})</span>
               </Link>
             ))}
           </div>

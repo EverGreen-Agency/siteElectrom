@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE, SITE_URL } from '@/data/site';
 
 export const metadata: Metadata = {
-  title: 'Sobre Nós | 30 Anos de Engenharia de Energias',
+  title: { absolute: 'Sobre a ElectROM: 30 anos de engenharia elétrica' },
   description: 'Conheça o legado de 30 anos da ElectROM Engenharia (fundada em 1996), equipe técnica credenciada pelo CREA-SP, rigor normativo e mais de 550 projetos entregues.',
   alternates: {
-    canonical: 'https://electrom.eng.br/sobre',
+    canonical: `${SITE_URL}/sobre`,
   },
   keywords: [
     'sobre ElectROM engenharia',
@@ -16,18 +17,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Sobre a ElectROM | 30 Anos de Engenharia de Energias',
     description: 'Conheça o legado de 30 anos da ElectROM Engenharia (fundada em 1996), equipe técnica credenciada pelo CREA-SP, rigor normativo e mais de 550 projetos entregues.',
-    url: 'https://electrom.eng.br/sobre',
+    url: `${SITE_URL}/sobre`,
     siteName: 'ElectROM Engenharia',
     locale: 'pt_BR',
     type: 'website',
-    images: [
-      {
-        url: '/ElectROM - Horizontal.png',
-        width: 1200,
-        height: 630,
-        alt: 'Sobre a ElectROM Engenharia',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

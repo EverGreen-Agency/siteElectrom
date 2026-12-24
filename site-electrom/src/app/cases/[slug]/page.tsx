@@ -17,6 +17,7 @@ import {
 } from 'react-icons/fa';
 import { getAllCases, getCaseBySlug } from '../../../data/cases';
 import { companyData } from '../../../data/companyData';
+import { SITE_URL } from '@/data/site';
 
 interface PageProps {
   params: Promise<{
@@ -42,26 +43,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const imageUrl = projectCase.coverImage.startsWith('http')
-    ? projectCase.coverImage
-    : `https://electrom.eng.br${projectCase.coverImage}`;
+  // O resultado do Google mostra cerca de 160 caracteres: a primeira frase resume a obra.
+  const [description] = projectCase.description.split(/(?<=\.)\s/);
 
   return {
-    title: `${projectCase.title} | Case de Sucesso | ElectROM Engenharia`,
-    description: projectCase.description,
+    title: { absolute: `${projectCase.title} | ElectROM` },
+    description,
     alternates: {
-      canonical: `https://electrom.eng.br/cases/${projectCase.slug}`,
+      canonical: `${SITE_URL}/cases/${projectCase.slug}`,
     },
     openGraph: {
       title: `${projectCase.title} | Case de Sucesso | ElectROM`,
-      description: projectCase.description,
-      url: `https://electrom.eng.br/cases/${projectCase.slug}`,
+      description,
+      url: `${SITE_URL}/cases/${projectCase.slug}`,
       siteName: 'ElectROM Engenharia',
       locale: 'pt_BR',
       type: 'article',
       images: [
         {
-          url: imageUrl,
+          url: `/og/${projectCase.slug}.jpg`,
           width: 1200,
           height: 630,
           alt: projectCase.title,
@@ -104,19 +104,19 @@ export default async function CaseDetailPage({ params }: PageProps) {
     description: projectCase.description,
     image: projectCase.coverImage.startsWith('http')
       ? projectCase.coverImage
-      : `https://electrom.eng.br${projectCase.coverImage}`,
+      : `${SITE_URL}${projectCase.coverImage}`,
     author: {
       '@type': 'Organization',
       name: 'ElectROM Engenharia',
-      url: 'https://electrom.eng.br',
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',
       name: 'ElectROM Engenharia',
-      url: 'https://electrom.eng.br',
+      url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: 'https://electrom.eng.br/ElectROM%20-%20Horizontal.png',
+        url: `${SITE_URL}/ElectROM%20-%20Horizontal.png`,
       },
     },
     about: {
@@ -134,7 +134,7 @@ export default async function CaseDetailPage({ params }: PageProps) {
     inLanguage: 'pt-BR',
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://electrom.eng.br/cases/${projectCase.slug}`,
+      '@id': `${SITE_URL}/cases/${projectCase.slug}`,
     },
   };
 
@@ -146,19 +146,19 @@ export default async function CaseDetailPage({ params }: PageProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Início',
-        item: 'https://electrom.eng.br',
+        item: SITE_URL,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Cases de Sucesso',
-        item: 'https://electrom.eng.br/cases',
+        item: `${SITE_URL}/cases`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: projectCase.title,
-        item: `https://electrom.eng.br/cases/${projectCase.slug}`,
+        item: `${SITE_URL}/cases/${projectCase.slug}`,
       },
     ],
   };
@@ -304,7 +304,7 @@ export default async function CaseDetailPage({ params }: PageProps) {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[#10B981] text-xs font-mono font-bold uppercase tracking-wider">
                 <FaArrowDown /> Após Engenharia ElectROM
               </div>
-              <h3 className="text-xl font-display font-bold text-white">Otimização Auditada</h3>
+              <h3 className="text-xl font-display font-bold text-white">Depois da obra</h3>
               <ul className="space-y-3 text-sm text-gray-200 font-light">
                 <li className="flex items-start gap-3 p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/15">
                   <span className="text-[#10B981] font-mono text-xs font-bold">Consumo:</span>
@@ -326,7 +326,7 @@ export default async function CaseDetailPage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Ganhos e Resultados Auditados */}
+        {/* Ganhos e resultados */}
         <div className="mt-12 glass-card rounded-2xl p-6 sm:p-8 border-white/5 space-y-4">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-brand-blue font-bold">
             <FaBolt />

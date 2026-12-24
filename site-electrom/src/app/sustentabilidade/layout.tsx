@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE, SITE_URL } from '@/data/site';
 
 export const metadata: Metadata = {
-  title: 'Sustentabilidade Corporativa, ESG & Descarbonização',
+  title: { absolute: 'Sustentabilidade e descarbonização na indústria | ElectROM' },
   description: 'Descarbonização industrial, alinhamento aos ODS 7, 9 e 12 da ONU, mais de 38.000 toneladas de CO₂ neutralizadas e transição energética com retorno econômico comprovado.',
   alternates: {
-    canonical: 'https://electrom.eng.br/sustentabilidade',
+    canonical: `${SITE_URL}/sustentabilidade`,
   },
   keywords: [
     'sustentabilidade industrial ESG',
@@ -16,18 +17,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Sustentabilidade Corporativa, ESG & Descarbonização | ElectROM Engenharia',
     description: 'Descarbonização industrial, alinhamento aos ODS 7, 9 e 12 da ONU, mais de 38.000 toneladas de CO₂ neutralizadas e transição energética com retorno econômico comprovado.',
-    url: 'https://electrom.eng.br/sustentabilidade',
+    url: `${SITE_URL}/sustentabilidade`,
     siteName: 'ElectROM Engenharia',
     locale: 'pt_BR',
     type: 'website',
-    images: [
-      {
-        url: '/obras/Paineis-recortada.png',
-        width: 1200,
-        height: 630,
-        alt: 'Sustentabilidade e ESG ElectROM Engenharia',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

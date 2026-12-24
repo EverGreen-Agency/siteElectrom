@@ -4,45 +4,14 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaChevronDown, FaBolt, FaShieldAlt, FaBatteryFull, FaFileAlt } from 'react-icons/fa';
 import Link from 'next/link';
+import { homeFaq, type HomeFaqEntry } from '@/data/homeFaq';
 
-export interface FAQItem {
-  id: string;
-  icon: React.ReactNode;
-  question: string;
-  answer: string;
-  tag: string;
-}
-
-export const FAQ_ITEMS: FAQItem[] = [
-  {
-    id: 'faq-acl',
-    icon: <FaBolt className="text-brand-blue" />,
-    tag: 'Mercado Livre (ACL)',
-    question: 'Quais os requisitos para uma empresa migrar para o Mercado Livre de Energia (ACL)?',
-    answer: 'Qualquer empresa atendida em média ou alta tensão (Grupo A) pode migrar imediatamente para o Mercado Livre de Energia com a ElectROM Engenharia, alcançando economia média de 25% a 40% nos custos de eletricidade. A ElectROM audita faturas, projeta o ganho líquido e cuida de toda a representação técnica e regulatória perante a CCEE e distribuidora local.'
-  },
-  {
-    id: 'faq-bess',
-    icon: <FaBatteryFull className="text-brand-cyan" />,
-    tag: 'Armazenamento BESS',
-    question: 'Como funcionam os sistemas de armazenamento BESS na indústria com a Lei nº 15.269/2025?',
-    answer: 'A Lei nº 15.269/2025 regulamentou o armazenamento de energia em baterias no Brasil sem bitributação. Permite o corte de consumo nos horários de pico mais caros (peak shaving), estabilidade instantânea contra apagões e integração direta com usinas solares fotovoltaicas industriais para autoprodução.'
-  },
-  {
-    id: 'faq-spda',
-    icon: <FaShieldAlt className="text-[#10B981]" />,
-    tag: 'SPDA & NR-10',
-    question: 'Por que o laudo de SPDA segundo a NBR 5419 é obrigatório para indústrias e galpões?',
-    answer: 'O laudo de SPDA (Sistema de Proteção contra Descargas Atmosféricas) com emissão de ART assinada por engenheiro habilitado é exigência compulsória do Corpo de Bombeiros (para obtenção e renovação do AVCB) e de seguradoras corporativas para cobertura de sinistros e danos elétricos em maquinários.'
-  },
-  {
-    id: 'faq-cabine',
-    icon: <FaFileAlt className="text-brand-gold" />,
-    tag: 'Média Tensão NBR 14039',
-    question: 'Qual é a periodicidade recomendada para manutenção de cabines primárias e subestações?',
-    answer: 'A norma ABNT NBR 14039 recomenda inspeção termográfica periódica e manutenção preventiva anual completa com ensaios dielétricos de óleo em transformadores, calibração de relés secundários e reaperto de barramentos para evitar paradas não planejadas de produção.'
-  }
-];
+const ICONS: Record<HomeFaqEntry['id'], React.ReactNode> = {
+  'faq-acl': <FaBolt className="text-brand-blue" />,
+  'faq-bess': <FaBatteryFull className="text-brand-cyan" />,
+  'faq-spda': <FaShieldAlt className="text-[#10B981]" />,
+  'faq-cabine': <FaFileAlt className="text-brand-gold" />,
+};
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -81,7 +50,7 @@ export default function FAQSection() {
 
         {/* Accordion List */}
         <div className="space-y-4">
-          {FAQ_ITEMS.map((item, idx) => {
+          {homeFaq.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <motion.div
@@ -101,7 +70,7 @@ export default function FAQSection() {
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 mt-0.5 text-lg">
-                      {item.icon}
+                      {ICONS[item.id]}
                     </div>
                     <div>
                       <span className="text-[10px] font-mono font-semibold tracking-wider text-brand-cyan uppercase block mb-1">

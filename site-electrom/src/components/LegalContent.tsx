@@ -1,21 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useState } from 'react';
 import { FaShieldAlt, FaFileContract } from 'react-icons/fa';
 
 export function LegalContent({ defaultTab = 'termos' }: { defaultTab?: 'termos' | 'privacidade' }) {
-  const searchParams = useSearchParams();
-  const tabParam = searchParams.get('tab');
-  const [activeTab, setActiveTab] = useState<'termos' | 'privacidade'>(
-    tabParam === 'privacidade' ? 'privacidade' : defaultTab
-  );
-
-  useEffect(() => {
-    if (tabParam === 'privacidade' || tabParam === 'termos') {
-      setActiveTab(tabParam);
-    }
-  }, [tabParam]);
+  const [activeTab, setActiveTab] = useState<'termos' | 'privacidade'>(defaultTab);
 
   return (
     <div className="bg-brand-petrol min-h-screen text-white relative overflow-hidden py-16 px-6">

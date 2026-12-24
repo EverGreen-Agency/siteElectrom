@@ -20,6 +20,7 @@ import {
 import { getAllSolutions, getSolutionById } from '../../../data/solutions';
 import { casesData } from '../../../data/cases';
 import { companyData } from '../../../data/companyData';
+import { DEFAULT_OG_IMAGE, SITE_URL } from '@/data/site';
 
 interface PageProps {
   params: Promise<{
@@ -63,26 +64,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${solution.title} | Engenharia de Alta Performance | ElectROM`,
+    title: { absolute: `${solution.seoTitle} | ElectROM` },
     description: solution.description,
     alternates: {
-      canonical: `https://electrom.eng.br/solucoes/${solution.slug}`,
+      canonical: `${SITE_URL}/solucoes/${solution.slug}`,
     },
     openGraph: {
       title: `${solution.title} | ElectROM Engenharia`,
       description: solution.description,
-      url: `https://electrom.eng.br/solucoes/${solution.slug}`,
+      url: `${SITE_URL}/solucoes/${solution.slug}`,
       siteName: 'ElectROM Engenharia',
       locale: 'pt_BR',
       type: 'website',
-      images: [
-        {
-          url: 'https://electrom.eng.br/obras/Paineis-recortada.png',
-          width: 1200,
-          height: 630,
-          alt: solution.title,
-        },
-      ],
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -124,8 +118,8 @@ export default async function SolutionDetailPage({ params }: PageProps) {
     provider: {
       '@type': 'Organization',
       name: 'ElectROM Engenharia',
-      url: 'https://electrom.eng.br',
-      logo: 'https://electrom.eng.br/ElectROM%20-%20Horizontal.png',
+      url: SITE_URL,
+      logo: `${SITE_URL}/ElectROM%20-%20Horizontal.png`,
       telephone: companyData.phone,
       email: companyData.email,
     },
@@ -155,19 +149,19 @@ export default async function SolutionDetailPage({ params }: PageProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Início',
-        item: 'https://electrom.eng.br',
+        item: SITE_URL,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Soluções',
-        item: 'https://electrom.eng.br/solucoes',
+        item: `${SITE_URL}/solucoes`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: solution.title,
-        item: `https://electrom.eng.br/solucoes/${solution.slug}`,
+        item: `${SITE_URL}/solucoes/${solution.slug}`,
       },
     ],
   };

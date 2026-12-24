@@ -106,7 +106,7 @@ export default function SustentabilidadePage() {
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center max-w-xl mx-auto">
             <span className="text-[10px] font-mono tracking-widest text-brand-cyan uppercase font-bold">Métricas Consolidadas</span>
-            <h2 className="text-2xl md:text-3xl font-display font-black text-white mt-1">Impacto Ecológico Auditado</h2>
+            <h2 className="text-2xl md:text-3xl font-display font-black text-white mt-1">Impacto Ecológico Estimado</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

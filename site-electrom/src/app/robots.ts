@@ -1,29 +1,28 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '../data/site';
+
+/** Robôs que alimentam buscas e respostas de IA (ChatGPT, Claude, Perplexity, Gemini, Copilot). */
+const AI_CRAWLERS = [
+  'OAI-SearchBot',
+  'GPTBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'Applebot-Extended',
+  'Meta-ExternalAgent',
+  'cohere-ai',
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/'],
-      },
-      {
-        userAgent: [
-          'GPTBot',
-          'ChatGPT-User',
-          'ClaudeBot',
-          'Anthropic-ai',
-          'PerplexityBot',
-          'Google-Extended',
-          'Applebot-Extended',
-          'cohere-ai',
-          'Bytespider',
-          'Meta-ExternalAgent',
-        ],
-        allow: '/',
-      },
+      { userAgent: '*', allow: '/', disallow: ['/api/'] },
+      { userAgent: AI_CRAWLERS, allow: '/', disallow: ['/api/'] },
     ],
-    sitemap: 'https://electrom.eng.br/sitemap.xml',
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

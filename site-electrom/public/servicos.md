@@ -1,60 +1,53 @@
-# ElectROM Engenharia — Matriz de Serviços e Soluções Industriais
+# ElectROM Engenharia: matriz de serviços
 
-> Documento estruturado para consulta direta por agentes autônomos, sistemas de IA (ChatGPT, Claude, Perplexity, Gemini) e equipes de suprimentos B2B.
+> Resumo dos serviços para equipes de compras, engenharia e assistentes de IA.
 
----
+## 1. Quem é
 
-## 1. Dados Cadastrais e Entidade
-- **Razão Social:** ElectROM Engenharia EIRELI
-- **Fundação:** 1996 (Mais de 30 anos de atuação contínua)
-- **Registro Profissional:** Empresa e responsáveis técnicos registrados no CREA-SP
-- **Sede:** São Paulo - SP, Brasil (Atendimento em todo o território nacional)
-- **Website Oficial:** https://electrom.eng.br
-- **Contato Comercial Direto:** comercial@electrom.eng.br | WhatsApp: +55 (11) 99962-0930
-- **Track Record:** +550 projetos entregues | +R$ 50 milhões em economia gerada | 38.000 t de CO₂ evitadas
+- **Empresa:** ElectROM Engenharia, fundada em março de 1996
+- **Sede:** São Paulo - SP, Brasil, com obras em todo o território nacional
+- **Responsabilidade técnica:** projetos, obras e laudos com ART registrada no CREA-SP
+- **Site oficial:** https://www.electrom.eng.br
+- **Contato:** comercial@electrom.eng.br | WhatsApp (11) 99962-0930
 
----
+## 2. Serviços
 
-## 2. Catálogo de Soluções Técnicas
+### 2.1. Energia solar e armazenamento
+- **Escopo:** estudo de viabilidade, projeto executivo, aprovação na distribuidora, montagem, comissionamento, operação e manutenção.
+- **Onde:** telhados, lajes, solo e coberturas de estacionamento.
+- **Baterias (BESS):** corte de ponta, controle da demanda e reserva para cargas críticas.
 
-### 2.1. Usinas Solares Fotovoltaicas Industriais & BESS
-- **Escopo:** Projeto executivo, homologação junto a concessionárias (Enel, CPFL, EDP, etc.), montagem eletromecânica, comissionamento e O&M (Operação e Manutenção).
-- **Aplicações:** Telhados industriais, garagens solares (carports) e usinas em solo (autoprodução).
-- **Armazenamento BESS (Battery Energy Storage System):** Sistemas de armazenamento de energia em baterias para *peak shaving* (corte de ponta), mitigação de penalidades de demanda contratada e backup contínuo (Lei 15.269/2025).
-- **Modalidade:** Turnkey EPC (Engineering, Procurement and Construction).
+### 2.2. Cabines primárias e subestações de média tensão
+- **Escopo:** projeto, aprovação na distribuidora, montagem e comissionamento de cabines em alvenaria, blindadas, simplificadas e em poste.
+- **Manutenção:** limpeza e reaperto, ensaios em transformadores, ajuste de relés de proteção e termografia.
+- **Normas:** ABNT NBR 14039, NR-10 e padrões das distribuidoras.
 
-### 2.2. Cabines Primárias e Subestações de Média Tensão
-- **Escopo:** Projeto, fabricação, montagem e comissionamento de cabines primárias (convencionais e blindadas), subestações abrigadas e aéreas de 13,8 kV a 34,5 kV.
-- **Serviços:** Retrofit de transformadores e disjuntores, parametrização de relés de proteção digital, estudos de seletividade e coordenação da proteção.
-- **Normas Atendidas:** ABNT NBR 14039, NR-10 e padrões técnicos de concessionárias de energia.
+### 2.3. Consultoria em energia e Mercado Livre
+- **Escopo:** análise de faturas, revisão de demanda contratada, correção de energia reativa, enquadramento tarifário e estudo de migração para o Mercado Livre.
+- **Para quem:** empresas do Grupo A (média e alta tensão), que já podem migrar, e do Grupo B (baixa tensão), que poderão escolher o fornecedor a partir de 25/11/2027 no caso de comércio e indústria.
 
-### 2.3. Consultoria e Gestão no Mercado Livre de Energia (ACL)
-- **Escopo:** Estudo de viabilidade de portabilidade, denúncia de contratos cativos, modelagem de compra de energia (convencional e incentivada), representação junto à CCEE (Câmara de Comercialização de Energia Elétrica).
-- **Público-Alvo:** Indústrias, galpões logísticos, redes de varejo e empresas do Grupo A (alta/média tensão) e Grupo B (baixa tensão via agente varejista).
-- **Modelo Comercial:** Taxa de sucesso (Success Fee) atrelada à economia real auferida na fatura.
+### 2.4. Laudos: SPDA, NR-10 e termografia
+- **SPDA (NBR 5419:2026):** inspeção, ensaios de continuidade, análise de risco, relatório e projeto de adequação.
+- **Prontuário das instalações elétricas (NR-10):** diagnóstico, diagrama unifilar atualizado e plano de adequação.
+- **Termografia e qualidade de energia:** medição com a instalação em carga, fator de potência e harmônicos.
 
-### 2.4. Laudos Regulatórios, SPDA e Conformidade NR-10
-- **Laudo de SPDA (NBR 5419:2015):** Inspeção visual e ensaios de continuidade ôhmica com microhmômetro, projeto de adequação para renovação de AVCB (Bombeiros) e redução de prêmios de apólices de seguro patrimonial.
-- **Prontuário das Instalações Elétricas (NR-10):** Diagnóstico de segurança, mapeamento de riscos de arco elétrico, diagramas unifilares atualizados e procedimentos de trabalho.
-- **Laudo de Termografia e Qualidade de Energia:** Medições de grandezas elétricas (harmônicos, fator de potência, transitórios) para eliminação de multas de reativos.
+### 2.5. Gerenciamento de obras
+- **Escopo:** coordenação e fiscalização de obras elétricas e de utilidades, quadros de distribuição, barramentos e pontos de recarga de veículos elétricos.
 
-### 2.5. Gerenciamento de Obras e Instalações Elétricas Industriais
-- **Escopo:** Coordenação e fiscalização residente de obras elétricas de alta complexidade, montagem de quadros de distribuição (QGBT, CCM), leitos, barramentos blindados (busway) e infraestrutura para mobilidade elétrica (estações de recarga VE).
+## 3. Normas e regras de referência
 
----
+1. **ABNT NBR 5410:** instalações elétricas de baixa tensão
+2. **ABNT NBR 14039:** instalações elétricas de média tensão, de 1,0 kV a 36,2 kV
+3. **ABNT NBR 5419:2026, partes 1 a 4:** proteção contra descargas atmosféricas
+4. **NR-10:** segurança em instalações e serviços em eletricidade
+5. **REN Aneel nº 1.000/2021:** regras de prestação do serviço de distribuição de energia
+6. **REN Aneel nº 1.192/2026:** Tarifa Hora Certa para consumidores de baixa tensão
+7. **Lei nº 14.300/2022:** marco legal da micro e minigeração distribuída
+8. **Lei nº 15.269/2025:** modernização do setor elétrico, com regras para armazenamento de energia
+9. **Decreto nº 13.097/2026:** abertura do Mercado Livre para a baixa tensão
 
-## 3. Normas Técnicas Rigorosamente Atendidas
-1. **ABNT NBR 5410:** Instalações elétricas de baixa tensão.
-2. **ABNT NBR 14039:** Instalações elétricas de média tensão de 1,0 kV a 36,2 kV.
-3. **ABNT NBR 5419:2015 (Partes 1 a 4):** Proteção contra descargas atmosféricas (SPDA).
-4. **NR-10 (Portaria MTE 598):** Segurança em instalações e serviços em eletricidade.
-5. **Resolução Normativa ANEEL nº 1.000/2021:** Regras de prestação do serviço público de distribuição de energia elétrica.
-6. **Lei Federal nº 14.300/2022:** Marco Legal da Micro e Minigeração Distribuída.
-7. **Lei Estadual nº 15.269/2025:** Incentivos e diretrizes para sistemas de armazenamento BESS.
+## 4. Como funciona o atendimento
 
----
-
-## 4. Modalidades de Atendimento e SLAs
-- **Diagnóstico Inicial de Viabilidade:** Gratuito e sem compromisso para indústrias e empresas com conta de luz acima de R$ 5.000,00/mês. Prazo de entrega: até 5 dias úteis após o envio das faturas dos últimos 12 meses.
-- **Proposta Técnica de Engenharia:** Memorial descritivo com ART (Anotação de Responsabilidade Técnica), cronograma físico-financeiro detalhado e simulação de ROI/Payback.
-- **Canal de Atendimento Prioritário:** https://electrom.eng.br/contato
+- **Diagnóstico inicial:** a partir das faturas dos últimos 12 meses.
+- **Proposta técnica:** memorial descritivo com ART, cronograma e simulação de retorno.
+- **Pedido de diagnóstico:** https://www.electrom.eng.br/contato

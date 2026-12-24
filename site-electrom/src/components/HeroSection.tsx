@@ -69,26 +69,26 @@ export default function HeroSection() {
           initial="hidden"
           animate="visible"
         >
-          {/* Blueprint Specification Tag */}
-          <motion.div variants={fadeItem} className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-white/5 border border-brand-blue/20 w-fit mb-6">
-            <span className="w-2 h-2 rounded-full bg-brand-cyan shadow-[0_0_10px_#00F0FF] animate-pulse" />
-            <span className="text-[10px] font-mono tracking-[0.18em] uppercase text-brand-blue font-semibold">
-              ESPECIFICAÇÃO: MÉDIA TENSÃO &amp; SOLAR
+          {/* O nome da empresa faz parte do título principal: é por ele que o Google liga a busca "electrom" a esta página. */}
+          <h1 className="font-display font-bold text-white">
+            <motion.span variants={fadeItem} className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-white/5 border border-brand-blue/20 w-fit mb-6">
+              <span className="w-2 h-2 rounded-full bg-brand-cyan shadow-[0_0_10px_#00F0FF] animate-pulse" aria-hidden />
+              <span className="text-[11px] sm:text-xs font-mono sm:tracking-[0.12em] text-brand-blue font-semibold">
+                ElectROM Engenharia, São Paulo, desde 1996
+              </span>
+            </motion.span>{' '}
+            <span className="block text-4xl md:text-6xl lg:text-7xl tracking-tight uppercase mb-6 leading-[0.95]">
+              <span className="block overflow-hidden pb-1">
+                <motion.span variants={maskItem} className="block">
+                  ENGENHARIA
+                </motion.span>
+              </span>{' '}
+              <span className="block overflow-hidden pt-1 pb-2">
+                <motion.span variants={maskItem} className="block bg-gradient-to-r from-brand-blue via-brand-cyan to-white bg-clip-text text-transparent">
+                  DE ENERGIAS
+                </motion.span>
+              </span>
             </span>
-          </motion.div>
-
-          {/* Headline com tipografia elegante */}
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight uppercase mb-6 leading-[0.95] text-white">
-            <div className="overflow-hidden pb-1">
-              <motion.div variants={maskItem}>
-                ENGENHARIA
-              </motion.div>
-            </div>
-            <div className="overflow-hidden pt-1 pb-2">
-              <motion.div variants={maskItem} className="bg-gradient-to-r from-brand-blue via-brand-cyan to-white bg-clip-text text-transparent">
-                DE ENERGIAS
-              </motion.div>
-            </div>
           </h1>
 
           {/* Subtitle com destaque de 30 ANOS e borda lateral */}
