@@ -12,22 +12,40 @@
     },
     "notableWorks": [
       {
-        "client": "Simétrica Engenharia Ltda.",
-        "project": "reservatório elevado",
-        "description": "D = 2,44 m; H = 17,34 m; V = 54.000 l",
-        "category": "Caldeiraria"
+        "client": "Cliente residencial (zona rural)",
+        "project": "Usina solar de 32,16 kWp",
+        "description": "Usina em solo com inversor PHB e módulos Jinko. Entregue em 2019.",
+        "category": "Solar"
       },
       {
-        "client": "Ricardo Pappa Proj. e Constr. Ltda.",
-        "project": "reservatório elevado",
-        "description": "D = 2,26 m; H = 14,81 m; V = 34.000 l",
-        "category": "Caldeiraria"
+        "client": "Adega (comércio)",
+        "project": "Usina solar de 17,60 kWp",
+        "description": "Usina sobre laje com inversor Growatt. Entregue em 2024.",
+        "category": "Solar"
       },
       {
-        "client": "Racional Engenharia S/A",
-        "project": "reservatório elevado",
-        "description": "D = 2,02 m; H = 7,38 m; V = 16.000 l",
-        "category": "Caldeiraria"
+        "client": "Cliente residencial",
+        "project": "Usina solar de 17,68 kWp",
+        "description": "Usina sobre laje com inversor PHB e módulos Jinko. Entregue em 2018.",
+        "category": "Solar"
+      },
+      {
+        "client": "Comércio de alimentos refrigerados",
+        "project": "Quadro geral de 100 kVA",
+        "description": "Quadro de distribuição geral e cabos de alimentação. Entregue em 2025.",
+        "category": "Elétrica"
+      },
+      {
+        "client": "Escola estadual",
+        "project": "Padrão de entrada de 75 kW",
+        "description": "Reforma do padrão de entrada, com troca de cabos e chaves seccionadoras. Entregue em 2021.",
+        "category": "Elétrica"
+      },
+      {
+        "client": "Bar e restaurante",
+        "project": "Reforma elétrica geral",
+        "description": "Quadros, cabeamento e iluminação. Entregue em 2022.",
+        "category": "Elétrica"
       }
     ],
     "coords": [
@@ -328,22 +346,34 @@
     },
     "notableWorks": [
       {
+        "client": "Cliente residencial",
+        "project": "Usina solar de 8,05 kWp",
+        "description": "Usina em telhado com inversor PHB. Entregue em 2024.",
+        "category": "Solar"
+      },
+      {
+        "client": "Cliente residencial",
+        "project": "Usina solar de 7,60 kWp",
+        "description": "Usina em telhado com inversor PHB e módulos Jinko, entregue em 2021 e ampliada em 2024.",
+        "category": "Solar"
+      },
+      {
+        "client": "Cliente residencial",
+        "project": "Usina solar de 6,85 kWp",
+        "description": "Usina em telhado com inversor PHB e módulos Jinko, entregue em 2022 e ampliada em 2024.",
+        "category": "Solar"
+      },
+      {
+        "client": "Cliente residencial",
+        "project": "Reforma elétrica geral",
+        "description": "Quadro geral, aterramento e eletrodutos. Entregue em 2023.",
+        "category": "Elétrica"
+      },
+      {
         "client": "Spreader Construtora Com. Rep. Ltda.",
         "project": "reservatório enterrado",
         "description": "D = 1,37 m; V = 3.000 l; Qtde. = 1 un.",
         "category": "Caldeiraria"
-      },
-      {
-        "client": "Nelson Takahashi",
-        "project": "4,725 kWp / 5 kW",
-        "description": "inversor PHB; módulo Jinko; telhado",
-        "category": "Solar"
-      },
-      {
-        "client": "Reynaldo Camargo",
-        "project": "4,550 kWp / 5,0 kW",
-        "description": "inversor PHB, módulo Jinko, telhado",
-        "category": "Solar"
       }
     ],
     "coords": [
@@ -925,22 +955,16 @@
     },
     "notableWorks": [
       {
+        "client": "8 Thom Participações",
+        "project": "Usina solar de 23,85 kWp",
+        "description": "Usina em solo com inversor PHB e módulos Jinko, entregue em 2023 (16,95 kWp) e ampliada em 2024.",
+        "category": "Solar"
+      },
+      {
         "client": "Teledutos Construções Ltda.",
         "project": "reservatório elevado",
         "description": "D = 2,26 m; H = 15,00 m; V = 38.000 l",
         "category": "Caldeiraria"
-      },
-      {
-        "client": "8 Thom Participações",
-        "project": "16,95 kWp / 15,0 kW",
-        "description": "inversor PHB, módulo Jinko, solo",
-        "category": "Solar"
-      },
-      {
-        "client": "8 Thom Participações",
-        "project": "6,90 kWp",
-        "description": "módulo Jinko",
-        "category": "Solar"
       }
     ],
     "coords": [
@@ -1181,16 +1205,16 @@
     },
     "notableWorks": [
       {
+        "client": "Cliente residencial",
+        "project": "Usina solar de 3,39 kWp",
+        "description": "Usina em telhado com inversor PHB e módulos Jinko. Entregue em 2023.",
+        "category": "Solar"
+      },
+      {
         "client": "Construtora Lune Ltda.",
         "project": "reservatório elevado",
         "description": "D = 2,44 m; H = 12,50 m; V = 30.000 l",
         "category": "Caldeiraria"
-      },
-      {
-        "client": "Richard Stubing",
-        "project": "3,39 kWp / 3,0 kW",
-        "description": "inversor PHB, módulo Jinko, telhado",
-        "category": "Solar"
       }
     ],
     "coords": [
@@ -1210,16 +1234,16 @@
     },
     "notableWorks": [
       {
+        "client": "Cliente residencial",
+        "project": "Usina solar de 6,60 kWp",
+        "description": "Usina em telhado com inversor PHB e módulos Jinko. Entregue em 2019.",
+        "category": "Solar"
+      },
+      {
         "client": "Tarumã Engenharia Ltda.",
         "project": "reservatório elevado",
         "description": "D = 2,02 m; H = 14,80 m; V = 25.000 l",
         "category": "Caldeiraria"
-      },
-      {
-        "client": "Kong Li",
-        "project": "6,6 kWp / 5 kW",
-        "description": "inversor PHB; módulo Jinko; telhado",
-        "category": "Solar"
       }
     ],
     "coords": [
@@ -1297,16 +1321,16 @@
     },
     "notableWorks": [
       {
+        "client": "Cliente residencial",
+        "project": "Usina solar de 5,50 kWp",
+        "description": "Usina em telhado com inversor PHB e módulos JA Solar. Entregue em 2022.",
+        "category": "Solar"
+      },
+      {
         "client": "Duoflex Indústria e Comércio Ltda.",
         "project": "reservatório apoiado",
         "description": "D = 2,02 m; V = 48.000 l; Qtde. = 1 un.",
         "category": "Caldeiraria"
-      },
-      {
-        "client": "Donizete de Jesus Barbosa",
-        "project": "5,500 kWp / 5 kW",
-        "description": "inversor PHB; módulo JA Solar; telhado",
-        "category": "Solar"
       }
     ],
     "coords": [
@@ -1413,16 +1437,16 @@
     },
     "notableWorks": [
       {
+        "client": "Smart Fit Embu Guaçu",
+        "project": "Usina solar de 145,2 kWp",
+        "description": "Usina em telhado com 100 kW em inversores PHB e módulos DMEGC. Entregue em 2025.",
+        "category": "Solar"
+      },
+      {
         "client": "Panobra Engenharia e Comércio Ltda.",
         "project": "reservatório elevado",
         "description": "D = 2,44 m; H = 5,00 m; V = 10.000 l",
         "category": "Caldeiraria"
-      },
-      {
-        "client": "Smart Fit Embu Guaçu",
-        "project": "145,2 kWp / 100,0 kW",
-        "description": "inversor PHB, módulo DMEGC, telhado",
-        "category": "Solar"
       }
     ],
     "coords": [
@@ -1587,16 +1611,16 @@
     },
     "notableWorks": [
       {
+        "client": "Blog7 Serviços e Participações Ltda.",
+        "project": "Usina solar de 52,26 kWp",
+        "description": "Usina em telhado com 50 kW em inversores PHB e módulos Jinko. Entregue em 2021.",
+        "category": "Solar"
+      },
+      {
         "client": "Trieste Participações e Empr. Ltda.",
         "project": "reservatório elevado",
         "description": "D = 2,26 m; H = 5,00 m; V = 8.000 l",
         "category": "Caldeiraria"
-      },
-      {
-        "client": "Blog7 Serviços e Participações Ltda.",
-        "project": "52,26 kWp / 50 kW",
-        "description": "inversor PHB; módulo Jinko; telhado",
-        "category": "Solar"
       }
     ],
     "coords": [
@@ -1887,9 +1911,9 @@
     },
     "notableWorks": [
       {
-        "client": "Antonio Francisco dos Santos",
-        "project": "4,95 kWp / 4,2 kW",
-        "description": "inversor Growatt, módulo SUNOVA, telhado",
+        "client": "Cliente residencial",
+        "project": "Usina solar de 4,95 kWp",
+        "description": "Usina em telhado com inversor Growatt. Entregue em 2023.",
         "category": "Solar"
       }
     ],
@@ -3132,7 +3156,7 @@
     },
     "notableWorks": [
       {
-        "client": "Reynaldo Lenci Filho",
+        "client": "Cliente particular",
         "project": "reservatório elevado",
         "description": "D = 2,26 m; H = 12,30 m; V = 10.000 l",
         "category": "Caldeiraria"
@@ -3730,7 +3754,7 @@
     },
     "notableWorks": [
       {
-        "client": "L M Gets",
+        "client": "Cliente particular",
         "project": "reservatório elevado",
         "description": "D = 3,20 m; H = 33,00 m; V = 142.100 l",
         "category": "Caldeiraria"
@@ -4030,8 +4054,8 @@
     "notableWorks": [
       {
         "client": "Escola Patelli",
-        "project": "6,5 kWp / 5 kW",
-        "description": "inversor PHB; módulo Jinko; telhado",
+        "project": "Usina solar de 6,5 kWp",
+        "description": "Usina em telhado com inversor PHB e módulos Jinko. Entregue em 2018.",
         "category": "Solar"
       }
     ],

@@ -1,7 +1,7 @@
 /**
  * Backward-compatible barrel wrapper.
  * Re-exports modularized data structures from specialized domain files:
- * - company.ts: Informações institucionais e métricas auditadas
+ * - company.ts: Informações institucionais e métricas
  * - cases.ts: Casos de sucesso, obras e métricas de desempenho
  * - solutions.ts: Catálogo de soluções em engenharia
  * - testimonials.ts: Depoimentos e validações corporativas

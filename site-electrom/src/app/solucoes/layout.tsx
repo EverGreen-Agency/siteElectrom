@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE, SITE_URL } from '@/data/site';
 
 export const metadata: Metadata = {
-  title: 'Soluções em Engenharia de Energias & Média Tensão',
+  title: { absolute: 'Serviços de engenharia elétrica para empresas | ElectROM' },
   description: 'Projetos e montagem de Cabines Primárias, Usinas Solares Industriais, Migração para Mercado Livre de Energia (ACL), BESS e Eficiência Energética Industrial.',
   alternates: {
-    canonical: 'https://electrom.eng.br/solucoes',
+    canonical: `${SITE_URL}/solucoes`,
   },
   keywords: [
     'cabine primária média tensão',
@@ -18,18 +19,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Soluções em Engenharia de Energias & Média Tensão | ElectROM Engenharia',
     description: 'Projetos e montagem de Cabines Primárias, Usinas Solares Industriais, Migração para Mercado Livre de Energia (ACL), BESS e Eficiência Energética Industrial.',
-    url: 'https://electrom.eng.br/solucoes',
+    url: `${SITE_URL}/solucoes`,
     siteName: 'ElectROM Engenharia',
     locale: 'pt_BR',
     type: 'website',
-    images: [
-      {
-        url: '/obras/engenharia-das-energias.png',
-        width: 1200,
-        height: 630,
-        alt: 'Soluções Técnicas ElectROM Engenharia',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FaHome, FaBookOpen, FaBolt, FaPhoneAlt, FaArrowRight } from 'react-icons/fa';
+import { companyData } from '../data/company';
 
 export default function NotFound() {
   return (
@@ -118,7 +119,7 @@ export default function NotFound() {
               { title: 'Energia Solar Industrial', href: '/solucoes', desc: 'Usinas fotovoltaicas de alta potência' },
               { title: 'Mercado Livre de Energia', href: '/solucoes', desc: 'Migração ACL e redução tarifária' },
               { title: 'Cabines Primárias & MT', href: '/solucoes', desc: 'Projetos e montagem em média tensão' },
-              { title: 'Cases de Sucesso', href: '/cases', desc: 'Mais de 1.000 obras entregues' }
+              { title: 'Cases de Sucesso', href: '/cases', desc: `Mais de ${companyData.totalProjects} obras entregues` }
             ].map((item, idx) => (
               <Link
                 key={idx}

@@ -4,69 +4,24 @@ import { motion } from 'framer-motion';
 import { FaSolarPanel, FaBolt, FaLightbulb, FaChartLine, FaWrench, FaArrowRight, FaCheckCircle, FaClipboardList, FaCogs, FaUserTie, FaBalanceScale, FaQuoteLeft } from 'react-icons/fa';
 import Link from 'next/link';
 import { companyData } from '../../data/companyData';
+import { solutionsData } from '../../data/solutions';
 
-const solucoes = [
-  {
-    id: 'energias-renovaveis',
-    icone: <FaSolarPanel className="text-4xl text-brand-gold" />,
-    titulo: 'Energias Renováveis',
-    subtitulo: 'Reduza até 95% do custo com concessionária através de usinas solares sob medida e sistemas de recarga veicular.',
-    detalhes: [
-      'Usinas fotovoltaicas em telhado, solo, carport (estacionamento) ou flutuante',
-      'Estações de recarga corporativa para veículos elétricos (e-mobility)',
-      'Estudo de viabilidade de sombreamento tridimensional em software CAD',
-      'Equipamentos homologados pelos líderes de mercado Tier 1'
-    ]
-  },
-  {
-    id: 'engenharia-de-energias',
-    icone: <FaLightbulb className="text-4xl text-[#10B981]" />,
-    titulo: 'Engenharia de Energias',
-    subtitulo: 'Otimize seus processos industriais e restrinja perdas térmicas ou reativas com foco em descarbonização.',
-    detalhes: [
-      'Diagnóstico completo de consumo de energia com termografia avançada',
-      'Retrofit de acionamentos, motores de alto rendimento (IE4/IE5) e iluminação',
-      'Redução média auditada de 20% a 35% no consumo ativo total',
-      'Projetos de conservação térmica e controle de emissões ESG'
-    ]
-  },
-  {
-    id: 'consultoria-de-energia',
-    icone: <FaChartLine className="text-4xl text-brand-blue" />,
-    titulo: 'Consultoria de Energia',
-    subtitulo: 'Estratégia e consultoria tarifária ativa para migração ao Mercado Livre de Energia (ACL).',
-    detalhes: [
-      'Estudo de viabilidade de migração para o Mercado Livre de Energia (ACL)',
-      'Gestão ativa mensal de contratos, sazonalização e modulação de carga',
-      'Monetização e gestão de Créditos de Carbono',
-      'Assessoria na compra de energia incentivada de fontes limpas'
-    ]
-  },
-  {
-    id: 'media-e-baixa-tensao',
-    icone: <FaBolt className="text-4xl text-brand-cyan" />,
-    titulo: 'Média e Baixa Tensão',
-    subtitulo: 'Segurança regulatória e máxima confiabilidade em instalações elétricas industriais complexas.',
-    detalhes: [
-      'Projetos, montagem e manutenção de cabines primárias e quadros de distribuição',
-      'Projetos de malhas de aterramento e sistemas de proteção de surtos (SPDA)',
-      'Laudos de conformidade com as normas regulamentadoras (NR-10, NBR 5410/14039)',
-      'Homologações e comissionamentos junto à concessionária de energia'
-    ]
-  },
-  {
-    id: 'gerenciamento-de-obras',
-    icone: <FaWrench className="text-4xl text-brand-blue" />,
-    titulo: 'Gerenciamento de Obras',
-    subtitulo: 'Gestão técnica ponta a ponta de instalações elétricas, civis e utilidades industriais.',
-    detalhes: [
-      'Planejamento e coordenação de execução de utilidades e estruturas',
-      'Fiscalização de montagens com engenheiros residentes no local',
-      'Mapeamento rigoroso e emissão de documentação As-Built',
-      'Gestão integral de contrato, equipe, materiais e segurança patrimonial'
-    ]
+function getSolutionIcon(iconName: string) {
+  switch (iconName) {
+    case 'FaSolarPanel':
+      return <FaSolarPanel className="text-4xl text-brand-gold" />;
+    case 'FaLightbulb':
+      return <FaLightbulb className="text-4xl text-[#10B981]" />;
+    case 'FaChartLine':
+      return <FaChartLine className="text-4xl text-brand-blue" />;
+    case 'FaBolt':
+      return <FaBolt className="text-4xl text-brand-cyan" />;
+    case 'FaWrench':
+      return <FaWrench className="text-4xl text-brand-blue" />;
+    default:
+      return <FaBolt className="text-4xl text-brand-cyan" />;
   }
-];
+}
 
 export default function SolucoesPage() {
   const steps = [
@@ -130,10 +85,10 @@ export default function SolucoesPage() {
       {/* Grade de Soluções */}
       <section className="max-w-6xl mx-auto px-6 py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {solucoes.map((solucao, idx) => (
+          {solutionsData.map((solucao, idx) => (
             <motion.div
-              key={solucao.id}
-              className={`glass-card rounded-3xl p-8 border-white/5 hover:border-white/10 transition-all flex flex-col justify-between space-y-6 ${idx === solucoes.length - 1 && solucoes.length % 2 !== 0 ? 'md:col-span-2 max-w-3xl mx-auto w-full' : ''}`}
+              key={solucao.slug}
+              className={`glass-card rounded-3xl p-8 border-white/5 hover:border-white/10 transition-all flex flex-col justify-between space-y-6 ${idx === solutionsData.length - 1 && solutionsData.length % 2 !== 0 ? 'md:col-span-2 max-w-3xl mx-auto w-full' : ''}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -141,11 +96,18 @@ export default function SolucoesPage() {
             >
               <div className="space-y-4">
                 <div className="flex justify-between items-start">
-                  <div className="p-3 bg-white/5 rounded-2xl border border-white/10">{solucao.icone}</div>
-                  <span className="text-xs font-mono text-gray-500 font-semibold uppercase tracking-widest">Pilar 0{idx + 1}</span>
+                  <div className="p-3 bg-white/5 rounded-2xl border border-white/10">{getSolutionIcon(solucao.iconName)}</div>
+                  <div className="text-right">
+                    <span className="text-xs font-mono text-gray-500 font-semibold uppercase tracking-widest block">Pilar 0{idx + 1}</span>
+                    <span className="text-[10px] font-mono text-brand-cyan uppercase tracking-wider">{solucao.badge}</span>
+                  </div>
                 </div>
                 <div>
-                  <h3 className="text-2xl font-display font-bold text-white mb-2">{solucao.titulo}</h3>
+                  <h3 className="text-2xl font-display font-bold text-white mb-2">
+                    <Link href={`/solucoes/${solucao.slug}`} className="hover:text-brand-cyan transition-colors">
+                      {solucao.title}
+                    </Link>
+                  </h3>
                   <p className="text-gray-400 text-sm font-light leading-relaxed">{solucao.subtitulo}</p>
                 </div>
                 <div className="border-t border-white/5 pt-4 space-y-2.5">
@@ -157,13 +119,19 @@ export default function SolucoesPage() {
                   ))}
                 </div>
               </div>
-              <div className="pt-4 border-t border-white/5 flex justify-end">
+              <div className="pt-4 border-t border-white/5 flex items-center justify-between gap-4">
+                <Link
+                  href={`/solucoes/${solucao.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-brand-cyan hover:text-white uppercase tracking-wider transition-colors"
+                >
+                  <span>Conhecer Solução</span>
+                  <FaArrowRight className="text-[10px]" />
+                </Link>
                 <Link
                   href="/contato"
                   className="inline-flex items-center gap-2 text-xs font-mono font-bold text-brand-blue hover:text-white uppercase tracking-wider transition-colors"
                 >
                   <span>Solicitar Proposta</span>
-                  <FaArrowRight className="text-xs" />
                 </Link>
               </div>
             </motion.div>

@@ -11,6 +11,7 @@ import {
   FaLink, 
   FaCheck 
 } from 'react-icons/fa';
+import { SITE_URL } from '@/data/site';
 
 interface ArticleShareBarProps {
   title: string;
@@ -24,7 +25,7 @@ interface ArticleShareBarProps {
 
 export default function ArticleShareBar({ title, slug, author }: ArticleShareBarProps) {
   const [copied, setCopied] = useState(false);
-  const [currentUrl, setCurrentUrl] = useState(`https://electrom.eng.br/blog/${slug}`);
+  const [currentUrl, setCurrentUrl] = useState(`${SITE_URL}/blog/${slug}`);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {

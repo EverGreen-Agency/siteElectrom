@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import worksData from '../data/works-data.json';
+import { slugifyCity } from '../data/locationWorks';
 import 'leaflet/dist/leaflet.css';
 
 export interface WorkCityData {
@@ -12,9 +14,31 @@ export interface WorkCityData {
 }
 
 export default function InteractiveMap() {
+  const router = useRouter();
   const mapRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<unknown>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
+
+  useEffect(() => {
+    const container = mapRef.current;
+    if (!container) return;
+
+    const handleLinkClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest('a[data-city-link="true"]');
+      if (target) {
+        const href = target.getAttribute('href');
+        if (href && href.startsWith('/')) {
+          e.preventDefault();
+          router.push(href);
+        }
+      }
+    };
+
+    container.addEventListener('click', handleLinkClick);
+    return () => {
+      container.removeEventListener('click', handleLinkClick);
+    };
+  }, [router]);
 
   useEffect(() => {
     const initMap = async () => {
@@ -62,6 +86,7 @@ export default function InteractiveMap() {
           const projectCount = city.totalWorks || city.count || 1;
           const radius = isHQ ? 12 : Math.min(4 + Math.sqrt(projectCount) * 2, 10);
           const color = isHQ ? '#7AA2E4' : '#00F0FF';
+          const citySlug = slugifyCity(city.city);
 
           const marker = L.circleMarker(city.coords, {
             radius,
@@ -76,6 +101,11 @@ export default function InteractiveMap() {
               <strong style="color: #ffffff; font-size: 13px;">${city.city} - ${city.state}</strong><br/>
               <span style="color: #7AA2E4; font-size: 11px;">${projectCount} ${projectCount === 1 ? 'projeto registrado' : 'projetos registrados'}</span>
               ${isHQ ? '<br/><span style="color: #00F0FF; font-size: 10px; font-weight: bold;">SEDE OPERACIONAL ELECTROM</span>' : ''}
+              <div style="margin-top: 8px;">
+                <a href="/obras/${citySlug}" data-city-link="true" style="display: inline-block; padding: 4px 8px; background: #00F0FF; color: #040807; font-size: 10px; font-weight: bold; border-radius: 4px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px;">
+                  Ver Obras em ${city.city} &rarr;
+                </a>
+              </div>
             </div>
           `;
 

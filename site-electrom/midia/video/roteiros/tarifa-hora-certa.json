@@ -1,0 +1,71 @@
+{
+  "voz": "ElevenLabs v4 Turbo, voz Harrison, no Higgsfield. Ritmo ajustado com ffmpeg (rubberband 1.14).",
+  "capa": 4.65,
+  "pronuncia": { "Enel": "Enél", "Aneel": "Aneél", "ElectROM": "Eletrom" },
+  "trechos": [
+    { "cena": "gancho", "fala": "Às cinco e meia da tarde,", "legenda": "ÀS *17H30*," },
+    { "cena": "gancho", "fala": "a energia da sua empresa", "legenda": "A ENERGIA DA SUA *EMPRESA*" },
+    { "cena": "gancho", "id": "dobro", "fala": "pode quase dobrar de preço.", "legenda": "PODE !QUASE DOBRAR! DE PREÇO" },
+
+    { "cena": "norma", "fala": "O nome da regra é", "legenda": "O NOME DA REGRA É" },
+    { "cena": "norma", "id": "nome", "fala": "Tarifa Hora Certa,", "legenda": "*TARIFA HORA CERTA*," },
+    { "cena": "norma", "id": "diario", "fala": "publicada no Diário Oficial", "legenda": "PUBLICADA NO *DIÁRIO OFICIAL*" },
+    { "cena": "norma", "fala": "em vinte e dois de dezembro.", "legenda": "EM *22 DE DEZEMBRO*" },
+
+    { "cena": "hoje", "fala": "Hoje, o comércio paga", "legenda": "HOJE, O *COMÉRCIO* PAGA" },
+    { "cena": "hoje", "id": "anel", "fala": "um preço só, o dia inteiro.", "legenda": "*UM PREÇO SÓ*, O DIA INTEIRO" },
+    { "cena": "hoje", "fala": "Na Enel São Paulo,", "legenda": "NA *ENEL SÃO PAULO*," },
+    { "cena": "hoje", "id": "precoUnico", "fala": "setenta e nove centavos o quilowatt-hora.", "legenda": "*79 CENTAVOS* O kWh" },
+
+    { "cena": "faixas", "fala": "Com a regra nova,", "legenda": "COM A *REGRA NOVA*," },
+    { "cena": "faixas", "id": "tresPrecos", "fala": "o dia útil passa a ter três preços.", "legenda": "O DIA ÚTIL PASSA A TER *3 PREÇOS*" },
+    { "cena": "faixas", "id": "barato", "fala": "Na maior parte do tempo,", "legenda": "NA MAIOR PARTE DO TEMPO," },
+    { "cena": "faixas", "id": "precoBarato", "fala": "cai para sessenta e nove centavos.", "legenda": "CAI PARA *69 CENTAVOS*" },
+    { "cena": "faixas", "id": "caro", "fala": "Mas, das cinco e meia às oito e meia da noite,", "legenda": "MAS, DAS !17H30 ÀS 20H30!," },
+    { "cena": "faixas", "id": "precoPonta", "fala": "sobe para um real e cinquenta e seis.", "legenda": "SOBE PARA !R$ 1,56!" },
+
+    { "cena": "virada", "fala": "Só que isso não é ruim", "legenda": "SÓ QUE ISSO *NÃO É RUIM*" },
+    { "cena": "virada", "fala": "para todo mundo.", "legenda": "PARA *TODO MUNDO*" },
+    { "cena": "virada", "id": "estudo", "fala": "No estudo da Aneel,", "legenda": "NO ESTUDO DA *ANEEL*," },
+    { "cena": "virada", "id": "industrias", "fala": "sessenta e dois por cento das pequenas indústrias", "legenda": "*62%* DAS PEQUENAS INDÚSTRIAS" },
+    { "cena": "virada", "id": "menos", "fala": "pagariam menos,", "legenda": "PAGARIAM *MENOS*," },
+    { "cena": "virada", "fala": "sem mudar nada.", "legenda": "SEM *MUDAR NADA*" },
+
+    { "cena": "negocios", "fala": "Nós simulamos sete negócios,", "legenda": "NÓS SIMULAMOS *7 NEGÓCIOS*," },
+    { "cena": "negocios", "fala": "com o mesmo consumo.", "legenda": "COM O *MESMO CONSUMO*" },
+    { "cena": "negocios", "id": "oficina", "fala": "A oficina que fecha às cinco", "legenda": "A *OFICINA* QUE FECHA ÀS 17H" },
+    { "cena": "negocios", "id": "oficinaConta", "fala": "economiza nove por cento.", "legenda": "ECONOMIZA *9%*" },
+    { "cena": "negocios", "id": "restaurante", "fala": "O restaurante paga", "legenda": "O *RESTAURANTE* PAGA" },
+    { "cena": "negocios", "id": "restauranteConta", "fala": "seis por cento a mais.", "legenda": "!6%! A MAIS" },
+    { "cena": "negocios", "id": "academia", "fala": "E a academia,", "legenda": "E A *ACADEMIA*," },
+    { "cena": "negocios", "id": "academiaConta", "fala": "quinze.", "legenda": "!15%!" },
+    { "cena": "negocios", "id": "diferenca", "fala": "A diferença está em quanto cada um gasta", "legenda": "A DIFERENÇA ESTÁ EM QUANTO CADA UM GASTA" },
+    { "cena": "negocios", "id": "tresHoras", "fala": "naquelas três horas.", "legenda": "NAQUELAS !3 HORAS!" },
+
+    { "cena": "datas", "fala": "Agora, preste atenção na data.", "legenda": "AGORA, PRESTE ATENÇÃO NA *DATA*" },
+    { "cena": "datas", "id": "comeca", "fala": "A cobrança começa", "legenda": "A COBRANÇA COMEÇA" },
+    { "cena": "datas", "id": "abril28", "fala": "em abril de dois mil e vinte e oito.", "legenda": "EM *ABRIL DE 2028*" },
+    { "cena": "datas", "id": "quem", "fala": "Mas quem entra é decidido", "legenda": "MAS QUEM ENTRA É DECIDIDO" },
+    { "cena": "datas", "id": "ano26", "fala": "pelo consumo de dois mil e vinte e seis.", "legenda": "PELO CONSUMO DE *2026*" },
+    { "cena": "datas", "id": "corte", "fala": "Se a sua média for", "legenda": "SE A SUA *MÉDIA* FOR" },
+    { "cena": "datas", "id": "corteValor", "fala": "de mil e oitocentos quilowatts-hora por mês,", "legenda": "DE *1.800 kWh* POR MÊS," },
+    { "cena": "datas", "fala": "ou mais,", "legenda": "*OU MAIS*," },
+    { "cena": "datas", "id": "dentro", "fala": "a sua empresa entra", "legenda": "A SUA EMPRESA *ENTRA*" },
+    { "cena": "datas", "fala": "na primeira etapa.", "legenda": "NA *PRIMEIRA ETAPA*" },
+
+    { "cena": "solar", "fala": "E quem ligar energia solar", "legenda": "E QUEM LIGAR *ENERGIA SOLAR*" },
+    { "cena": "solar", "id": "abril27", "fala": "a partir de cinco de abril de dois mil e vinte e sete", "legenda": "A PARTIR DE *5 DE ABRIL DE 2027*" },
+    { "cena": "solar", "id": "direto", "fala": "entra direto,", "legenda": "ENTRA *DIRETO*," },
+    { "cena": "solar", "fala": "com qualquer consumo.", "legenda": "COM *QUALQUER CONSUMO*" },
+
+    { "cena": "acao", "fala": "Então, faça duas contas.", "legenda": "ENTÃO, FAÇA *2 CONTAS*" },
+    { "cena": "acao", "id": "conta1", "fala": "A média das faturas de dois mil e vinte e seis", "legenda": "A MÉDIA DAS FATURAS DE *2026*" },
+    { "cena": "acao", "id": "entra", "fala": "mostra se você entra.", "legenda": "MOSTRA SE VOCÊ *ENTRA*" },
+    { "cena": "acao", "id": "conta2", "fala": "E a energia usada", "legenda": "E A ENERGIA USADA" },
+    { "cena": "acao", "fala": "entre cinco e meia e oito e meia da noite", "legenda": "ENTRE *17H30 E 20H30*" },
+    { "cena": "acao", "id": "ganha", "fala": "mostra se você ganha ou perde.", "legenda": "MOSTRA SE VOCÊ *GANHA OU PERDE*" },
+
+    { "cena": "fim", "fala": "O passo a passo completo", "legenda": "O *PASSO A PASSO* COMPLETO" },
+    { "cena": "fim", "fala": "está no blog da ElectROM.", "legenda": "ESTÁ NO BLOG DA *ELECTROM*" }
+  ]
+}

@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE, SITE_URL } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Cases de Sucesso & Obras Realizadas',
   description: 'Portfólio de projetos executados pela ElectROM: Usina Solar Smart Fit (145 kWp), Cabine de Pintura EMBRAER, Eficiência Térmica Cargill e obras em média tensão.',
   alternates: {
-    canonical: 'https://electrom.eng.br/cases',
+    canonical: `${SITE_URL}/cases`,
   },
   keywords: [
     'cases usina solar comercial',
@@ -17,18 +18,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Cases de Sucesso & Obras Realizadas | ElectROM Engenharia',
     description: 'Portfólio de projetos executados pela ElectROM: Usina Solar Smart Fit (145 kWp), Cabine de Pintura EMBRAER, Eficiência Térmica Cargill e obras em média tensão.',
-    url: 'https://electrom.eng.br/cases',
+    url: `${SITE_URL}/cases`,
     siteName: 'ElectROM Engenharia',
     locale: 'pt_BR',
     type: 'website',
-    images: [
-      {
-        url: '/obras/SmartFitSolar.png',
-        width: 1200,
-        height: 630,
-        alt: 'Cases de Engenharia ElectROM',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

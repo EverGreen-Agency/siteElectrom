@@ -24,11 +24,11 @@ export default function Footer() {
     {
       title: "Soluções",
       links: [
-        { name: "Energia Solar", href: "/solucoes" },
-        { name: "Eficiência Energética", href: "/solucoes" },
-        { name: "Média & Baixa Tensão", href: "/solucoes" },
-        { name: "Mercado Livre (ACL)", href: "/solucoes" },
-        { name: "Gerenciamento de Obras", href: "/solucoes" },
+        { name: "Energia Solar & Renováveis", href: "/solucoes/energias-renovaveis" },
+        { name: "Eficiência Energética", href: "/solucoes/engenharia-de-energias" },
+        { name: "Média & Baixa Tensão", href: "/solucoes/media-e-baixa-tensao" },
+        { name: "Mercado Livre (ACL)", href: "/solucoes/consultoria-de-energia" },
+        { name: "Gerenciamento de Obras", href: "/solucoes/gerenciamento-de-obras" },
       ]
     },
     {
@@ -169,7 +169,7 @@ export default function Footer() {
           </div>
 
           <div className="text-center md:text-right font-mono text-[10px] text-gray-500 space-y-1">
-            <div>© {currentYear} ELECTROM ENGENHARIA LTDA. CNPJ ATIVO.</div>
+            <div>© {currentYear} ElectROM Engenharia. São Paulo - SP. Desde 1996.</div>
             <div className="flex justify-center md:justify-end gap-3 text-gray-400">
               <Link href="/legal/privacidade" className="hover:text-brand-blue transition-colors">Privacidade</Link>
               <span>•</span>

@@ -2,6 +2,8 @@ export interface SolutionData {
   id: string;
   slug: string;
   title: string;
+  /** Termo pelo qual as pessoas procuram o serviço. Vai para a aba e o resultado do Google. */
+  seoTitle: string;
   headline: string;
   description: string;
   subtitulo: string;
@@ -18,6 +20,7 @@ export const solutionsData: SolutionData[] = [
     id: 'energias-renovaveis',
     slug: 'energias-renovaveis',
     title: 'Energias Renováveis',
+    seoTitle: 'Energia solar para empresas e indústrias',
     headline: 'Geração própria e independência tarifária',
     description: 'Engenharia completa de usinas fotovoltaicas industriais e comerciais em solo e telhado, infraestrutura para recarga de veículos elétricos e autonomia energética.',
     subtitulo: 'Reduza até 95% do custo com concessionária através de usinas solares sob medida e sistemas de recarga veicular corporativa.',
@@ -42,13 +45,14 @@ export const solutionsData: SolutionData[] = [
     id: 'engenharia-de-energias',
     slug: 'engenharia-de-energias',
     title: 'Engenharia de Energias',
+    seoTitle: 'Eficiência energética para indústrias',
     headline: 'Redução de perdas e eficiência de processos',
     description: 'Diagnósticos completos de consumo, conservação de energia e mitigação de perdas elétricas e térmicas em indústrias e grandes instalações.',
     subtitulo: 'Otimize seus processos industriais e restrinja perdas térmicas ou reativas com foco em descarbonização e competitividade.',
     detalhes: [
       'Diagnóstico completo de consumo de energia com termografia avançada e telemetria',
       'Retrofit de acionamentos, motores de alto rendimento (IE4/IE5) e iluminação LED',
-      'Redução média auditada de 20% a 35% no consumo ativo total de plantas fabris',
+      'Plano de redução de consumo com metas medidas antes e depois da intervenção',
       'Projetos de conservação térmica, reaproveitamento de calor e controle de emissões ESG'
     ],
     bullets: [
@@ -66,6 +70,7 @@ export const solutionsData: SolutionData[] = [
     id: 'consultoria-de-energia',
     slug: 'consultoria-de-energia',
     title: 'Consultoria de Energia',
+    seoTitle: 'Consultoria de energia e mercado livre',
     headline: 'Inteligência tarifária e Mercado Livre (ACL)',
     description: 'Estratégias completas de portabilidade para o Mercado Livre de Energia (ACL), auditoria de faturas, baterias BESS e gestão regulatória.',
     subtitulo: 'Livre-se das bandeiras tarifárias e dos aumentos compulsórios da distribuidora comprando energia sob medida.',
@@ -90,12 +95,13 @@ export const solutionsData: SolutionData[] = [
     id: 'media-e-baixa-tensao',
     slug: 'media-e-baixa-tensao',
     title: 'Média e Baixa Tensão',
+    seoTitle: 'Cabine primária e projeto elétrico industrial',
     headline: 'Infraestrutura de potência e blindagem técnica',
     description: 'Projetos elétricos industriais complexos, cabines primárias, transformadores, painéis TTA e adequação integral a normas de segurança.',
     subtitulo: 'Mantenha sua planta em operação contínua com subestações homologadas, laudos SPDA NBR 5419 e conformidade NR-10.',
     detalhes: [
       'Projetos executivos e homologação de cabines primárias simplificadas e blindadas',
-      'Laudos de conformidade com ART: SPDA (NBR 5419:2015), NR-10 e Prontuário Elétrico',
+      'Laudos de conformidade com ART: SPDA (NBR 5419:2026), NR-10 e Prontuário Elétrico',
       'Manutenção preventiva e ensaios dielétricos em transformadores a óleo e seco',
       'Montagem de painéis elétricos inteligentes, quadros de transferência e no-breaks industriais'
     ],
@@ -107,13 +113,14 @@ export const solutionsData: SolutionData[] = [
     ],
     iconName: 'FaBolt',
     badge: 'Cabines & Subestações',
-    normas: ['ABNT NBR 14039', 'ABNT NBR 5410', 'ABNT NBR 5419:2015', 'NR-10'],
+    normas: ['ABNT NBR 14039', 'ABNT NBR 5410', 'ABNT NBR 5419:2026', 'NR-10'],
     beneficioChave: 'Conformidade securitária plena com eliminação de riscos de sinistros e paradas não programadas.'
   },
   {
     id: 'gerenciamento-de-obras',
     slug: 'gerenciamento-de-obras',
     title: 'Gerenciamento de Obras',
+    seoTitle: 'Gerenciamento de obras elétricas e industriais',
     headline: 'Engenharia Turnkey (EPC) e fiscalização rigorosa',
     description: 'Coordenação integral de cronograma físico-financeiro, montagem eletromecânica, utilidades industriais e infraestrutura civil especializada.',
     subtitulo: 'Entrega rigorosa no prazo e no orçamento com ART do CREA-SP e garantia de conformidade contratual.',

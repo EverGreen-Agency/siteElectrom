@@ -105,25 +105,32 @@ const CasesPage = () => {
                 className="glass-card rounded-3xl overflow-hidden flex flex-col lg:flex-row border-white/5 transition-all duration-500 hover:border-white/10"
               >
                 {/* Imagem */}
-                <div className="relative lg:w-1/2 h-64 lg:min-h-[440px] bg-brand-dark/50 border-b lg:border-b-0 lg:border-r border-white/5">
+                <Link 
+                  href={`/cases/${case_.slug}`}
+                  className="block relative lg:w-1/2 h-64 lg:min-h-[440px] bg-brand-dark/50 border-b lg:border-b-0 lg:border-r border-white/5 group overflow-hidden"
+                >
                   <Image
                     src={case_.coverImage}
                     alt={case_.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover opacity-85 hover:opacity-100 transition-opacity duration-300"
+                    className="object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                     loading="lazy"
                   />
-                  <span className="absolute top-4 left-4 bg-brand-blue text-brand-petrol text-[10px] font-mono font-bold px-3 py-1 rounded-full shadow-lg uppercase tracking-widest">
+                  <span className="absolute top-4 left-4 bg-brand-blue text-brand-petrol text-[10px] font-mono font-bold px-3 py-1 rounded-full shadow-lg uppercase tracking-widest z-10">
                     {case_.category}
                   </span>
-                </div>
+                </Link>
 
                 {/* Conteúdo */}
                 <div className="flex-1 p-8 md:p-10 flex flex-col justify-between space-y-6">
                   <div className="space-y-6">
                     <div>
-                      <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2 leading-tight">{case_.title}</h3>
+                      <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2 leading-tight">
+                        <Link href={`/cases/${case_.slug}`} className="hover:text-brand-cyan transition-colors">
+                          {case_.title}
+                        </Link>
+                      </h3>
                       <p className="text-gray-400 font-light text-xs md:text-sm leading-relaxed">{case_.description}</p>
                     </div>
 
@@ -165,13 +172,19 @@ const CasesPage = () => {
                     </div>
                   </div>
 
-                  <div className="pt-4 flex justify-end">
+                  <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/5">
+                    <Link
+                      href={`/cases/${case_.slug}`}
+                      className="inline-flex items-center gap-2 text-xs font-mono font-bold text-brand-cyan hover:text-white uppercase tracking-wider transition-colors"
+                    >
+                      <span>Ver Estudo Completo</span>
+                      <FaArrowRight className="text-xs" />
+                    </Link>
                     <Link
                       href="/contato"
                       className="inline-flex items-center gap-2 px-5 py-3 bg-brand-blue text-brand-petrol font-bold rounded-lg shadow-md hover:shadow-brand-blue/20 hover:scale-105 active:scale-95 text-xs font-mono tracking-wider uppercase transition-all"
                     >
                       Solicitar Diagnóstico
-                      <FaArrowRight className="text-xs" />
                     </Link>
                   </div>
                 </div>

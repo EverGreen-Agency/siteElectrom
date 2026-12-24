@@ -12,6 +12,14 @@ export interface ContactFormData {
   message: string
 }
 
+export const solutionOptions = [
+  { id: 'Solar', label: 'Energia Solar', badge: 'Autonomia' },
+  { id: 'Mercado Livre', label: 'Mercado Livre (ACL)', badge: 'Sem CAPEX' },
+  { id: 'Subestacao', label: 'Cabines & Média Tensão', badge: 'Confiabilidade' },
+  { id: 'Eficiencia', label: 'Eficiência Industrial', badge: 'Otimização' },
+  { id: 'Obras', label: 'Gerenciamento de Obras', badge: 'Turnkey EPC' }
+]
+
 const ContactCTA: React.FC = () => {
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
@@ -22,56 +30,114 @@ const ContactCTA: React.FC = () => {
   })
   
   const [profile, setProfile] = useState<'residencial' | 'corporativo'>('corporativo')
-  const solution = formData.projectType === 'Solar' ? 'solar' : 'mercado_livre'
-  const [monthlyBill, setMonthlyBill] = useState(25000)
-  const [submitted, setSubmitted] = useState(false)
+  const [monthlyBill, setMonthlyBill] = useState(45000)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
   useEffect(() => {
     if (profile === 'residencial') {
-      setMonthlyBill(1200)
-      setFormData(prev => ({ ...prev, projectType: 'Solar' }))
+      setMonthlyBill(2500)
+      if (['Subestacao', 'Eficiencia', 'Obras'].includes(formData.projectType)) {
+        setFormData(prev => ({ ...prev, projectType: 'Solar' }))
+      }
     } else {
-      setMonthlyBill(25000)
-      setFormData(prev => ({ ...prev, projectType: 'Solar' }))
+      setMonthlyBill(45000)
     }
-  }, [profile])
+  }, [profile, formData.projectType])
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
+    if (statusMessage) setStatusMessage(null)
+  }
+
+  const setProjectType = (type: string) => {
+    setFormData(prev => ({ ...prev, projectType: type }))
   }
 
   const getEconomiaAnual = () => {
-    if (profile === 'residencial') {
-      return solution === 'solar' 
-        ? monthlyBill * 0.95 * 12 
-        : monthlyBill * 0.15 * 12
+    switch (formData.projectType) {
+      case 'Solar':
+        return monthlyBill * 0.95 * 12
+      case 'Mercado Livre':
+        return profile === 'residencial' ? monthlyBill * 0.15 * 12 : monthlyBill * 0.30 * 12
+      case 'Subestacao':
+        return monthlyBill * 0.22 * 12
+      case 'Eficiencia':
+        return monthlyBill * 0.25 * 12
+      case 'Obras':
+        return monthlyBill * 0.20 * 12
+      default:
+        return monthlyBill * 0.30 * 12
     }
-    if (solution === 'solar') {
-      return monthlyBill * 0.95 * 12
-    }
-    return monthlyBill * 0.30 * 12
   }
 
-  const getPaybackLabel = () => {
-    if (solution === 'mercado_livre') return 'Imediato (0m)'
-    if (profile === 'residencial') return '~4,2 Anos'
-    return '~3,6 Anos'
-  }
-
-  const getRoiLabel = () => {
-    if (solution === 'mercado_livre') return 'Taxa Zero*'
-    if (profile === 'residencial') return '~23,8% /ano'
-    return '~28,5% /ano'
+  const getMetricLabels = () => {
+    switch (formData.projectType) {
+      case 'Solar':
+        return {
+          metric1Label: 'Economia Est. Anual',
+          metric1Value: `R$ ${Math.round(getEconomiaAnual()).toLocaleString('pt-BR')}`,
+          metric2Label: 'Payback Estimado',
+          metric2Value: profile === 'residencial' ? '~4,2 Anos' : '~3,2 a 3,6 Anos',
+          metric3Label: 'ROI Estimado',
+          metric3Value: profile === 'residencial' ? '~23,8% /ano' : '~28,5% /ano'
+        }
+      case 'Mercado Livre':
+        return {
+          metric1Label: 'Economia Est. Anual',
+          metric1Value: `R$ ${Math.round(getEconomiaAnual()).toLocaleString('pt-BR')}`,
+          metric2Label: 'Amortização de CAPEX',
+          metric2Value: 'Imediato (0m)',
+          metric3Label: 'Investimento de Entrada',
+          metric3Value: 'Taxa Zero*'
+        }
+      case 'Subestacao':
+        return {
+          metric1Label: 'Economia Tarifária Anual',
+          metric1Value: `R$ ${Math.round(getEconomiaAnual()).toLocaleString('pt-BR')}`,
+          metric2Label: 'Payback Estimado',
+          metric2Value: '~18 a 24 Meses',
+          metric3Label: 'Confiabilidade de Carga',
+          metric3Value: '99,9% Uptime'
+        }
+      case 'Eficiencia':
+        return {
+          metric1Label: 'Economia de Energia',
+          metric1Value: `R$ ${Math.round(getEconomiaAnual()).toLocaleString('pt-BR')}`,
+          metric2Label: 'Payback Estimado',
+          metric2Value: '~14 a 20 Meses',
+          metric3Label: 'Ganho em Eficiência',
+          metric3Value: '+25% a 35%'
+        }
+      case 'Obras':
+        return {
+          metric1Label: 'Custo Evitado / Desvios',
+          metric1Value: `R$ ${Math.round(getEconomiaAnual()).toLocaleString('pt-BR')}`,
+          metric2Label: 'Garantia de Cronograma',
+          metric2Value: '100% no Prazo',
+          metric3Label: 'Rigor Técnico & ART',
+          metric3Value: 'CREA-SP'
+        }
+      default:
+        return {
+          metric1Label: 'Economia Est. Anual',
+          metric1Value: `R$ ${Math.round(getEconomiaAnual()).toLocaleString('pt-BR')}`,
+          metric2Label: 'Payback Estimado',
+          metric2Value: '~3,6 Anos',
+          metric3Label: 'ROI Estimado',
+          metric3Value: '~28,5% /ano'
+        }
+    }
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setStatusMessage(null)
     
-    const scopeLabel = profile === 'residencial' ? `Residencial (${solution === 'solar' ? 'Solar' : 'Mercado Livre'})` : `Corporativo (${solution === 'solar' ? 'Solar' : 'Mercado Livre'})`
-    const simulationSummary = ` [Simulação: Perfil ${scopeLabel} | Gasto de R$ ${monthlyBill.toLocaleString('pt-BR')}/mês | Economia Est. Anual: R$ ${Math.round(getEconomiaAnual()).toLocaleString('pt-BR')}]`
+    const scopeLabel = `${profile === 'residencial' ? 'Residencial/Comercial' : 'Industrial/Corporativo Grupo A'} (${formData.projectType})`
+    const simulationSummary = ` [Simulação: Perfil ${scopeLabel} | Gasto de R$ ${monthlyBill.toLocaleString('pt-BR')}/mês | Economia/Ganho Est. Anual: R$ ${Math.round(getEconomiaAnual()).toLocaleString('pt-BR')}]`
     const finalMessage = formData.message ? `${formData.message}\n${simulationSummary}` : simulationSummary
 
     try {
@@ -90,17 +156,26 @@ const ContactCTA: React.FC = () => {
       })
 
       if (response.ok) {
-        setSubmitted(true)
-        setFormData({ name: '', email: '', phone: '', projectType: 'Solar', message: '' })
+        setStatusMessage({
+          type: 'success',
+          text: '✓ Diagnóstico solicitado com sucesso! Nossa equipe de engenheiros entrará em contato em breve.'
+        })
+        setFormData({ name: '', email: '', phone: '', projectType: formData.projectType, message: '' })
         setTimeout(() => {
-          setSubmitted(false)
-        }, 5000)
+          setStatusMessage(null)
+        }, 6000)
       } else {
-        alert('Ocorreu um erro ao processar sua requisição. Por favor, tente novamente.')
+        setStatusMessage({
+          type: 'error',
+          text: 'Ocorreu um erro ao processar sua requisição. Por favor, tente novamente ou fale conosco no WhatsApp.'
+        })
       }
     } catch (err) {
       console.error('Erro na requisição:', err)
-      alert('Erro de conexão. Verifique sua internet e tente novamente.')
+      setStatusMessage({
+        type: 'error',
+        text: 'Erro de conexão. Verifique sua conexão à internet ou fale diretamente pelo WhatsApp comercial.'
+      })
     } finally {
       setIsSubmitting(false)
     }
@@ -211,24 +286,24 @@ const ContactCTA: React.FC = () => {
             <p className="text-xs text-gray-400 mb-6">Ajuste os parâmetros abaixo para calcular sua estimativa de retorno e nos envie seus dados.</p>
 
             {/* Profile Selection */}
-            <div className="flex gap-3 mb-6">
+            <div className="flex gap-3 mb-5">
               <button
                 type="button"
                 onClick={() => setProfile('corporativo')}
                 className={`flex-1 py-2.5 px-4 rounded-lg text-xs font-semibold tracking-wider uppercase border transition-all ${
                   profile === 'corporativo'
-                    ? 'bg-brand-blue text-brand-petrol border-brand-blue'
+                    ? 'bg-brand-blue text-brand-petrol border-brand-blue shadow-md'
                     : 'bg-white/5 border-white/10 text-gray-400 hover:text-white'
                 }`}
               >
-                Industrial / Corporativo
+                Industrial / Corporativo Grupo A
               </button>
               <button
                 type="button"
                 onClick={() => setProfile('residencial')}
                 className={`flex-1 py-2.5 px-4 rounded-lg text-xs font-semibold tracking-wider uppercase border transition-all ${
                   profile === 'residencial'
-                    ? 'bg-brand-blue text-brand-petrol border-brand-blue'
+                    ? 'bg-brand-blue text-brand-petrol border-brand-blue shadow-md'
                     : 'bg-white/5 border-white/10 text-gray-400 hover:text-white'
                 }`}
               >
@@ -236,42 +311,94 @@ const ContactCTA: React.FC = () => {
               </button>
             </div>
 
-            {/* Range Slider for Monthly Bill */}
+            {/* 1. Solution Selection (Exibida antes dos resultados simulados) */}
             <div className="space-y-2 mb-6 p-4 rounded-xl bg-white/[0.02] border border-white/5">
-              <div className="flex justify-between items-center text-xs">
-                <span className="text-gray-400 font-mono">Gasto Médio Mensal com Energia:</span>
-                <span className="text-brand-cyan font-bold font-mono text-sm">R$ {monthlyBill.toLocaleString('pt-BR')} /mês</span>
+              <div className="flex justify-between items-center text-xs mb-1">
+                <span className="text-gray-300 font-mono text-[11px] uppercase tracking-wider font-semibold">
+                  1. Selecione a Solução Desejada:
+                </span>
+                <span className="text-brand-cyan text-[10px] font-mono px-2 py-0.5 rounded bg-brand-cyan/10 border border-brand-cyan/20">
+                  {solutionOptions.find(s => s.id === formData.projectType)?.badge}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {solutionOptions.map((opt) => {
+                  const isSelected = formData.projectType === opt.id
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setProjectType(opt.id)}
+                      className={`py-2 px-3 rounded-lg text-xs font-semibold text-left border transition-all flex flex-col justify-between gap-1 cursor-pointer ${
+                        isSelected
+                          ? 'bg-brand-blue/20 border-brand-cyan text-white shadow-[0_0_12px_rgba(0,240,255,0.2)]'
+                          : 'bg-white/[0.03] border-white/10 text-gray-400 hover:text-white hover:border-white/20'
+                      }`}
+                    >
+                      <span className="leading-tight">{opt.label}</span>
+                      <span className={`text-[9px] font-mono uppercase tracking-wider ${isSelected ? 'text-brand-cyan font-bold' : 'text-gray-500'}`}>
+                        {opt.badge}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* 2. Range Slider for Monthly Bill (Adaptada a Grupo A / Grandes Consumidores) */}
+            <div className="space-y-2 mb-6 p-4 rounded-xl bg-white/[0.02] border border-white/5">
+              <div className="flex justify-between items-center text-xs flex-wrap gap-1">
+                <span className="text-gray-400 font-mono">2. Gasto Mensal Médio com Energia:</span>
+                <span className="text-brand-cyan font-bold font-mono text-sm">
+                  {profile === 'corporativo' && monthlyBill >= 500000 
+                    ? 'R$ 500.000+ /mês (Grande Indústria Grupo A)'
+                    : `R$ ${monthlyBill.toLocaleString('pt-BR')} /mês (${profile === 'corporativo' ? 'Grupo A / Média Tensão' : 'Grupo B / Baixa Tensão'})`}
+                </span>
               </div>
               <input
                 type="range"
-                min={profile === 'residencial' ? 300 : 5000}
-                max={profile === 'residencial' ? 10000 : 200000}
-                step={profile === 'residencial' ? 100 : 2500}
+                min={profile === 'residencial' ? 800 : 10000}
+                max={profile === 'residencial' ? 30000 : 500000}
+                step={profile === 'residencial' ? 200 : 5000}
                 value={monthlyBill}
                 onChange={(e) => setMonthlyBill(Number(e.target.value))}
                 className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-brand-cyan"
               />
+              <div className="flex justify-between text-[10px] font-mono text-gray-500 px-0.5">
+                <span>{profile === 'residencial' ? 'R$ 800' : 'R$ 10.000 (Média Tensão)'}</span>
+                <span>{profile === 'residencial' ? 'R$ 15.000' : 'R$ 250.000'}</span>
+                <span>{profile === 'residencial' ? 'R$ 30.000' : 'R$ 500.000+ (Grupo A)'}</span>
+              </div>
             </div>
 
-            {/* Simulation Metrics Display */}
-            <div className="grid grid-cols-3 gap-3 mb-8 p-4 rounded-xl bg-brand-cyan/5 border border-brand-cyan/20">
-              <div className="text-center">
-                <div className="text-[10px] text-gray-400 uppercase font-mono">Economia Est. Anual</div>
-                <div className="text-sm md:text-base font-bold text-brand-cyan font-mono mt-0.5">
-                  R$ {Math.round(getEconomiaAnual()).toLocaleString('pt-BR')}
+            {/* 3. Simulation Metrics Display (Métricas Técnicas Reais por Solução) */}
+            {(() => {
+              const metrics = getMetricLabels()
+              return (
+                <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-8 p-3.5 sm:p-4 rounded-xl bg-brand-cyan/5 border border-brand-cyan/20">
+                  <div className="text-center">
+                    <div className="text-[10px] text-gray-400 uppercase font-mono truncate">{metrics.metric1Label}</div>
+                    <div className="text-xs sm:text-sm md:text-base font-bold text-brand-cyan font-mono mt-0.5 break-words">
+                      {metrics.metric1Value}
+                    </div>
+                  </div>
+                  <div className="text-center border-x border-white/10 px-1">
+                    <div className="text-[10px] text-gray-400 uppercase font-mono truncate">{metrics.metric2Label}</div>
+                    <div className="text-xs sm:text-sm md:text-base font-bold text-white font-mono mt-0.5 break-words">
+                      {metrics.metric2Value}
+                    </div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-[10px] text-gray-400 uppercase font-mono truncate">{metrics.metric3Label}</div>
+                    <div className="text-xs sm:text-sm md:text-base font-bold text-brand-gold font-mono mt-0.5 break-words">
+                      {metrics.metric3Value}
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="text-center border-x border-white/10">
-                <div className="text-[10px] text-gray-400 uppercase font-mono">Payback Estimado</div>
-                <div className="text-sm md:text-base font-bold text-white font-mono mt-0.5">{getPaybackLabel()}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-[10px] text-gray-400 uppercase font-mono">ROI Estimado</div>
-                <div className="text-sm md:text-base font-bold text-brand-gold font-mono mt-0.5">{getRoiLabel()}</div>
-              </div>
-            </div>
+              )
+            })()}
 
-            {/* Form Inputs */}
+            {/* 4. Form Inputs */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -324,18 +451,18 @@ const ContactCTA: React.FC = () => {
                 </div>
                 <div>
                   <label htmlFor="projectType" className="block text-[10px] font-mono font-semibold text-gray-400 uppercase tracking-wider mb-1">
-                    Tipo de Solução
+                    Escopo Vinculado
                   </label>
                   <select
                     id="projectType"
                     name="projectType"
                     value={formData.projectType}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0C1713] border border-white/10 text-white text-sm focus:outline-none focus:border-brand-cyan transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0C1713] border border-white/10 text-white text-sm focus:outline-none focus:border-brand-cyan transition-colors cursor-pointer"
                   >
                     <option value="Solar">Energia Solar Fotovoltaica</option>
-                    <option value="Mercado Livre">Mercado Livre de Energia</option>
-                    <option value="Subestacao">Média & Baixa Tensão / Cabines Primárias</option>
+                    <option value="Mercado Livre">Mercado Livre de Energia (ACL)</option>
+                    <option value="Subestacao">Média & Baixa Tensão / Cabines</option>
                     <option value="Eficiencia">Eficiência Energética Industrial</option>
                     <option value="Obras">Gerenciamento de Obras</option>
                   </select>
@@ -352,7 +479,7 @@ const ContactCTA: React.FC = () => {
                   rows={3}
                   value={formData.message}
                   onChange={handleInputChange}
-                  placeholder="Conte-nos brevemente sobre sua operação ou necessidade de carga..."
+                  placeholder="Conte-nos brevemente sobre sua operação, demanda contratada ou necessidade de carga..."
                   className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-brand-cyan transition-colors resize-none"
                 />
               </div>
@@ -360,13 +487,13 @@ const ContactCTA: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-lg bg-brand-blue text-brand-petrol font-semibold text-sm tracking-wide hover:bg-brand-blue/90 transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
+                className="w-full py-3.5 rounded-lg bg-brand-blue text-brand-petrol font-semibold text-sm tracking-wide hover:bg-brand-blue/90 transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 cursor-pointer active:scale-98"
               >
                 {isSubmitting ? (
-                  <span>Enviando Dados...</span>
+                  <span>Processando Diagnóstico...</span>
                 ) : (
                   <>
-                    <span>Enviar Dados para Diagnóstico</span>
+                    <span>Enviar Dados para Diagnóstico de Engenharia</span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -374,15 +501,31 @@ const ContactCTA: React.FC = () => {
                 )}
               </button>
 
+              {/* Feedback Contextual Inline (Substituindo alert) */}
               <AnimatePresence>
-                {submitted && (
+                {statusMessage && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    role="alert"
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="p-3 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs text-center font-medium"
+                    className={`p-3.5 rounded-lg border text-xs font-medium flex items-center justify-between gap-3 ${
+                      statusMessage.type === 'success'
+                        ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+                        : 'bg-red-500/15 border-red-500/30 text-red-300'
+                    }`}
                   >
-                    ✓ Recebemos sua mensagem! Nossa equipe de engenheiros entrará em contato em breve.
+                    <span className="flex-1 text-center sm:text-left">{statusMessage.text}</span>
+                    <button
+                      type="button"
+                      onClick={() => setStatusMessage(null)}
+                      className="p-1 rounded hover:bg-white/10 transition-colors text-current opacity-70 hover:opacity-100 flex-shrink-0"
+                      aria-label="Fechar mensagem"
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
                   </motion.div>
                 )}
               </AnimatePresence>

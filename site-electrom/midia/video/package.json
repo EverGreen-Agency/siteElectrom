@@ -1,0 +1,14 @@
+{
+  "name": "videos-electrom",
+  "private": true,
+  "type": "module",
+  "description": "Gerador dos vídeos verticais do blog. Não faz parte do site.",
+  "scripts": {
+    "alinhar": "node alinhar.mjs",
+    "gerar": "node gerar.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.0.0",
+    "@napi-rs/canvas": "^0.1.80"
+  }
+}

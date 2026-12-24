@@ -1,10 +1,12 @@
 import { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE, SITE_URL } from '@/data/site';
+import { ORGANIZATION_ID } from '@/data/structuredData';
 
 export const metadata: Metadata = {
-  title: 'Fale com a Engenharia | Orçamentos Técnicos',
+  title: 'Contato e orçamento',
   description: 'Solicite um diagnóstico técnico ou proposta personalizada com nossos engenheiros especialistas em Cabines Primárias, Usinas Solares, BESS e Mercado Livre de Energia.',
   alternates: {
-    canonical: 'https://electrom.eng.br/contato',
+    canonical: `${SITE_URL}/contato`,
   },
   keywords: [
     'contato engenharia elétrica',
@@ -16,66 +18,22 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Fale com a Engenharia | Orçamentos e Consultoria Técnica',
     description: 'Solicite um diagnóstico técnico ou proposta personalizada com nossos engenheiros especialistas em Cabines Primárias, Usinas Solares, BESS e Mercado Livre de Energia.',
-    url: 'https://electrom.eng.br/contato',
+    url: `${SITE_URL}/contato`,
     siteName: 'ElectROM Engenharia',
     locale: 'pt_BR',
     type: 'website',
-    images: [
-      {
-        url: '/ElectROM - Horizontal.png',
-        width: 1200,
-        height: 630,
-        alt: 'Contato ElectROM Engenharia',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
 const contactJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
-  '@id': 'https://electrom.eng.br/contato#contactpage',
-  url: 'https://electrom.eng.br/contato',
+  '@id': `${SITE_URL}/contato#contactpage`,
+  url: `${SITE_URL}/contato`,
   name: 'Fale com a Engenharia | ElectROM Engenharia',
   description: 'Canal oficial para orçamentos técnicos, projetos elétricos industriais e consultoria energética com engenheiros credenciados pelo CREA.',
-  mainEntity: {
-    '@type': ['LocalBusiness', 'ElectricalContractor'],
-    '@id': 'https://electrom.eng.br/#localbusiness',
-    name: 'ElectROM Engenharia',
-    telephone: '+55-11-99962-0930',
-    email: 'comercial@electrom.eng.br',
-    priceRange: '$$$',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Av. Paulista, 1000 - Bela Vista',
-      addressLocality: 'São Paulo',
-      addressRegion: 'SP',
-      postalCode: '01310-100',
-      addressCountry: 'BR'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: -23.5657,
-      longitude: -46.6514
-    },
-    hasMap: 'https://maps.google.com/?q=ElectROM+Engenharia+Av+Paulista+1000',
-    areaServed: [
-      { '@type': 'Country', 'name': 'Brasil' },
-      { '@type': 'AdministrativeArea', 'name': 'Região Sudeste' },
-      { '@type': 'AdministrativeArea', 'name': 'Região Sul' },
-      { '@type': 'AdministrativeArea', 'name': 'Região Centro-Oeste' },
-      { '@type': 'AdministrativeArea', 'name': 'Região Nordeste' },
-      { '@type': 'State', 'name': 'São Paulo' },
-      { '@type': 'State', 'name': 'Minas Gerais' },
-      { '@type': 'State', 'name': 'Rio de Janeiro' },
-      { '@type': 'State', 'name': 'Paraná' },
-      { '@type': 'State', 'name': 'Santa Catarina' },
-      { '@type': 'State', 'name': 'Rio Grande do Sul' },
-      { '@type': 'State', 'name': 'Goiás' },
-      { '@type': 'State', 'name': 'Mato Grosso' },
-      { '@type': 'State', 'name': 'Bahia' }
-    ]
-  }
+  mainEntity: { '@id': ORGANIZATION_ID },
 };
 
 export default function ContatoLayout({ children }: { children: React.ReactNode }) {

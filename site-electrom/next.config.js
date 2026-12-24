@@ -35,6 +35,15 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // WordPress antigo (wp.electrom.eng.br). Ver docs/remocao_indexacao_wp.md.
+      {
+        source: '/2025/05/24/como-montar-sua-primeira-maquina-de-vendas-com-zero-equipe-eg-growth',
+        destination: '/blog/energia-solar-vale-a-pena',
+        permanent: true,
+      },
+      { source: '/sample-page', destination: '/', permanent: true },
+      { source: '/author/:autor*', destination: '/sobre', permanent: true },
+      { source: '/category/:categoria*', destination: '/blog', permanent: true },
       {
         source: '/privacidade',
         destination: '/legal/privacidade',
@@ -69,7 +78,7 @@ const nextConfig = {
         headers: [
           {
             key: 'Link',
-            value: '<https://electrom.eng.br/llms.txt>; rel="alternate"; type="text/markdown"'
+            value: '<https://www.electrom.eng.br/llms.txt>; rel="alternate"; type="text/markdown"'
           },
           {
             key: 'X-DNS-Prefetch-Control',
@@ -104,6 +113,11 @@ const nextConfig = {
             value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss:; frame-ancestors 'self';"
           }
         ]
+      },
+      {
+        // PDFs de proposta e projeto não devem aparecer em buscas
+        source: '/:arquivo*.pdf',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
       },
       {
         source: '/api/:path*',

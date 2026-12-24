@@ -19,12 +19,13 @@ export interface CompanyInfo {
   whatsappMessage: string;
   phone: string;
   email: string;
+  /**
+   * Somente cidade e estado: a empresa pediu para não divulgar rua. Não adicione logradouro,
+   * CEP ou coordenadas sem confirmação por escrito da empresa (ver AGENTS.md, seção 3).
+   */
   address: {
-    street: string;
-    neighborhood: string;
     city: string;
     state: string;
-    zipCode: string;
   };
   social: {
     linkedin: string;
@@ -46,7 +47,7 @@ export const companyData: CompanyInfo = {
   name: 'ElectROM Engenharia',
   slogan: 'Engenharia de Energias',
   tagline: 'Sustentabilidade, Eficiência e Inovação para um Futuro Energético\u00A0Consciente.',
-  experienceYears: 30, // Fundação em 1996, em 2026 completa 30 anos
+  experienceYears: 30, // Fundação em março de 1996 (docs/linha do tempo ELECTROM.xlsx)
   foundedYear: 1996,
   totalProjects: 550, // Conforme histórico analisado
   totalClients: 1800,
@@ -56,11 +57,8 @@ export const companyData: CompanyInfo = {
   phone: '(11) 99962-0930',
   email: 'comercial@ElectROM.eng.br',
   address: {
-    street: 'Av. Paulista, 1000',
-    neighborhood: 'Bela Vista',
     city: 'São Paulo',
     state: 'SP',
-    zipCode: '01310-100',
   },
   social: {
     linkedin: 'https://linkedin.com/company/ElectROM-engenharia',

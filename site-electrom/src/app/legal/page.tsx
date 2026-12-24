@@ -1,12 +1,5 @@
-'use client';
-
-import { Suspense } from 'react';
 import { LegalContent } from '../../components/LegalContent';
 
 export default function LegalPage() {
-  return (
-    <Suspense fallback={<div className="bg-brand-petrol min-h-screen" />}>
-      <LegalContent />
-    </Suspense>
-  );
+  return <LegalContent />;
 }

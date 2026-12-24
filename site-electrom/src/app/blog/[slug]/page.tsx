@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { permanentRedirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { 
   FaCalendarAlt, 
   FaClock, 
@@ -10,6 +10,7 @@ import {
   FaArrowRight, 
   FaTag, 
   FaBolt, 
+  FaChevronDown, 
   FaPhoneAlt, 
   FaWhatsapp, 
   FaListUl 
@@ -19,9 +20,11 @@ import {
   getRelatedBlogPosts, 
   getAllBlogPosts, 
   blogAliasesMap,
-  BlogPostItem 
+  parsePostDate,
 } from '../../../data/blogPosts';
 import ArticleShareBar from '../../../components/ArticleShareBar';
+import { SITE_URL, absoluteUrl } from '@/data/site';
+import { ORGANIZATION_ID } from '@/data/structuredData';
 
 interface PageProps {
   params: Promise<{
@@ -29,18 +32,7 @@ interface PageProps {
   }>;
 }
 
-function formatIsoDate(dateStr: string): string {
-  if (!dateStr) return new Date().toISOString();
-  const parts = dateStr.split('/');
-  if (parts.length === 3) {
-    const day = parts[0].padStart(2, '0');
-    const month = parts[1].padStart(2, '0');
-    const year = parts[2];
-    return `${year}-${month}-${day}T08:00:00+03:00`;
-  }
-  const d = new Date(dateStr);
-  return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
-}
+const toIsoDate = (date: string): string => parsePostDate(date).toISOString();
 
 export async function generateStaticParams() {
   const localPosts = getAllBlogPosts();
@@ -59,23 +51,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (localPost) {
     return {
-      title: localPost.title,
+      title: localPost.seoTitle ?? localPost.title,
       description: localPost.excerpt,
       alternates: {
-        canonical: `https://electrom.eng.br/blog/${localPost.slug}`,
+        canonical: `${SITE_URL}/blog/${localPost.slug}`,
       },
       openGraph: {
         title: `${localPost.title} | ElectROM Engenharia`,
         description: localPost.excerpt,
-        url: `https://electrom.eng.br/blog/${localPost.slug}`,
+        url: `${SITE_URL}/blog/${localPost.slug}`,
         siteName: 'ElectROM Engenharia',
         locale: 'pt_BR',
         type: 'article',
+        publishedTime: toIsoDate(localPost.date),
+        modifiedTime: toIsoDate(localPost.updatedAt ?? localPost.date),
         images: [
           {
             url: localPost.image,
-            width: 1200,
-            height: 630,
             alt: localPost.title,
           },
         ],
@@ -83,14 +75,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  return {
-    title: 'Artigo Técnico',
-    description: 'Artigo técnico e análises sobre engenharia elétrica e energia solar.',
-  };
-}
-
-async function fetchPost(slug: string): Promise<BlogPostItem | null> {
-  return getBlogPostBySlug(slug) || null;
+  return { title: 'Artigo não encontrado', robots: { index: false } };
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -102,75 +87,59 @@ export default async function BlogPostPage({ params }: PageProps) {
     permanentRedirect(`/blog/${canonicalTarget}`);
   }
 
-  const post = await fetchPost(slug);
+  const post = getBlogPostBySlug(slug);
 
   if (!post) {
-    return (
-      <div className="min-h-screen bg-brand-petrol text-white relative overflow-hidden flex items-center justify-center py-20 px-6">
-        <div className="absolute inset-0 blueprint-bg opacity-20 pointer-events-none" />
-        <div className="max-w-xl mx-auto text-center relative z-10 space-y-6 glass-card p-10 rounded-3xl border-white/5">
-          <div className="w-16 h-16 rounded-2xl bg-brand-blue/10 border border-brand-blue/30 text-brand-blue flex items-center justify-center mx-auto text-2xl">
-            <FaBolt />
-          </div>
-          <h1 className="text-3xl font-display font-bold text-white">Artigo Não Encontrado</h1>
-          <p className="text-gray-400 text-sm leading-relaxed">
-            O artigo técnico que você tentou acessar não foi localizado ou foi renomeado.
-          </p>
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              href="/blog"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-blue text-brand-petrol font-bold font-mono text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg shadow-brand-blue/20 hover:brightness-110 transition-all"
-            >
-              <FaArrowLeft />
-              Ver Todos os Artigos
-            </Link>
-            <Link
-              href="/"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-mono text-xs tracking-wider uppercase hover:bg-white/10 transition-all"
-            >
-              Ir para Home
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
+    notFound();
   }
 
-  const relatedPosts = getRelatedBlogPosts(slug, post.category.id, 3);
+  const relatedPosts = getRelatedBlogPosts(post.slug, post.category.id, 3);
+
+  const postUrl = `${SITE_URL}/blog/${post.slug}`;
+  const modifiedAt = post.updatedAt ?? post.date;
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
+    '@id': `${postUrl}#article`,
     headline: post.title,
     description: post.excerpt,
-    image: post.image?.startsWith('http') ? post.image : `https://electrom.eng.br${post.image || '/HeroO1.png'}`,
-    datePublished: formatIsoDate(post.date),
-    dateModified: new Date().toISOString(),
+    image: absoluteUrl(post.image),
+    datePublished: toIsoDate(post.date),
+    dateModified: toIsoDate(modifiedAt),
     inLanguage: 'pt-BR',
-    author: {
-      '@type': 'Person',
-      name: post.author?.name || 'Equipe de Engenharia ElectROM',
-      jobTitle: post.author?.role || 'Engenheiro Eletricista',
-      worksFor: {
-        '@type': 'Organization',
-        name: 'ElectROM Engenharia',
-        url: 'https://electrom.eng.br',
-      },
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'ElectROM Engenharia',
-      url: 'https://electrom.eng.br',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://electrom.eng.br/ElectROM%20-%20Horizontal.png',
-      },
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `https://electrom.eng.br/blog/${post.slug}`,
-    },
-    keywords: post.tags?.join(', ') || post.category.name,
+    author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'ElectROM Engenharia', url: SITE_URL },
+    publisher: { '@id': ORGANIZATION_ID },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+    articleSection: post.category.name,
+    keywords: post.tags.join(', '),
+    citation: post.sources?.map(({ title, url }) => ({ '@type': 'CreativeWork', name: title, url })),
+  };
+
+  const faqJsonLd = post.faq && {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${postUrl}#faq`,
+    mainEntity: post.faq.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
+
+  const videoJsonLd = post.video && {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    '@id': `${postUrl}#video`,
+    name: post.video.title,
+    description: post.video.description,
+    thumbnailUrl: absoluteUrl(post.video.poster),
+    contentUrl: absoluteUrl(post.video.src),
+    uploadDate: toIsoDate(post.date),
+    duration: post.video.duration,
+    transcript: post.video.transcript.join(' '),
+    inLanguage: 'pt-BR',
+    publisher: { '@id': ORGANIZATION_ID },
   };
 
   const breadcrumbJsonLd = {
@@ -181,34 +150,35 @@ export default async function BlogPostPage({ params }: PageProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Início',
-        item: 'https://electrom.eng.br',
+        item: SITE_URL,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Blog',
-        item: 'https://electrom.eng.br/blog',
+        item: `${SITE_URL}/blog`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: post.title,
-        item: `https://electrom.eng.br/blog/${slug}`,
+        item: postUrl,
       },
     ],
   };
 
+  const structuredData = [articleJsonLd, breadcrumbJsonLd, faqJsonLd, videoJsonLd].filter(Boolean);
+
   return (
     <div className="min-h-screen bg-brand-petrol text-white relative overflow-hidden">
       {/* Schema.org Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      {structuredData.map((data, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+        />
+      ))}
 
       {/* Background Grid & Aurora */}
       <div className="absolute inset-0 blueprint-bg opacity-15 pointer-events-none" />
@@ -247,7 +217,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <div className="flex items-center gap-4 text-xs font-mono text-gray-400">
               <span className="flex items-center gap-1.5">
                 <FaCalendarAlt className="text-brand-blue" />
-                {post.date}
+                {post.updatedAt ? `Atualizado em ${post.updatedAt}` : post.date}
               </span>
               <span className="flex items-center gap-1.5">
                 <FaClock className="text-brand-cyan" />
@@ -290,7 +260,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-black/20" />
           <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between text-xs text-gray-400 font-mono">
-            <span>ElectROM Engenharia © Arquivo Técnico</span>
+            <span>{post.imageCredit ?? 'Imagem ilustrativa'}</span>
             <span className="hidden sm:inline-block">Infraestrutura Elétrica de Alta Performance</span>
           </div>
         </div>
@@ -334,6 +304,40 @@ export default async function BlogPostPage({ params }: PageProps) {
               </div>
             )}
 
+            {/* Vídeo (quando houver) */}
+            {post.video && (
+              <figure className="glass-card rounded-2xl border-white/5 overflow-hidden sm:grid sm:grid-cols-[minmax(0,280px)_1fr] items-center">
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={post.video.poster}
+                  width={720}
+                  height={1280}
+                  className="w-full h-auto bg-black"
+                  aria-label={post.video.title}
+                >
+                  <source src={post.video.src} type="video/mp4" />
+                </video>
+                <figcaption className="p-6 sm:p-8 space-y-3">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-brand-gold font-bold">Em vídeo</span>
+                  <p className="text-lg font-display font-bold text-white leading-snug">{post.video.title}</p>
+                  <p className="text-sm text-gray-300 font-light leading-relaxed">{post.video.description}</p>
+                  <details className="group/transcricao text-sm">
+                    <summary className="cursor-pointer list-none inline-flex items-center gap-2 py-2 font-semibold text-brand-cyan">
+                      Ler a transcrição
+                      <FaChevronDown className="text-[10px] transition-transform group-open/transcricao:rotate-180" aria-hidden />
+                    </summary>
+                    <div className="mt-2 max-h-72 overflow-y-auto pr-3 space-y-3 text-gray-300 font-light leading-relaxed">
+                      {post.video.transcript.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                  </details>
+                </figcaption>
+              </figure>
+            )}
+
             {/* Article Content Render */}
             <article className="prose-electrom text-gray-200 font-light leading-relaxed space-y-6 text-base md:text-lg">
               <div 
@@ -341,6 +345,24 @@ export default async function BlogPostPage({ params }: PageProps) {
                 className="blog-content-body"
               />
             </article>
+
+            {/* Perguntas frequentes */}
+            {post.faq && post.faq.length > 0 && (
+              <section aria-labelledby="perguntas-frequentes" className="space-y-4">
+                <h2 id="perguntas-frequentes" className="text-2xl md:text-3xl font-display font-bold text-white">
+                  Perguntas frequentes
+                </h2>
+                {post.faq.map(({ question, answer }) => (
+                  <details key={question} className="glass-card rounded-xl border-white/5 group/faq">
+                    <summary className="cursor-pointer list-none p-5 flex items-start justify-between gap-4 text-white font-semibold leading-snug">
+                      <h3 className="text-base md:text-lg">{question}</h3>
+                      <FaChevronDown className="text-brand-cyan text-xs mt-2 flex-shrink-0 transition-transform group-open/faq:rotate-180" aria-hidden />
+                    </summary>
+                    <p className="px-5 pb-5 text-gray-300 font-light leading-relaxed">{answer}</p>
+                  </details>
+                ))}
+              </section>
+            )}
 
             {/* In-Article Call to Action Card */}
             <div className="glass-card rounded-2xl p-8 border border-brand-blue/20 bg-gradient-to-br from-brand-dark/90 via-brand-petrol to-brand-dark relative overflow-hidden space-y-4">
@@ -374,6 +396,22 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </a>
               </div>
             </div>
+
+            {/* Fontes */}
+            {post.sources && post.sources.length > 0 && (
+              <section aria-labelledby="fontes" className="pt-6 border-t border-white/5 space-y-3">
+                <h2 id="fontes" className="text-sm font-mono uppercase tracking-widest text-brand-blue font-bold">Fontes consultadas</h2>
+                <ol className="list-decimal pl-5 space-y-2 text-sm text-gray-400 marker:text-brand-blue">
+                  {post.sources.map((source) => (
+                    <li key={source.url} className="pl-1">
+                      <a href={source.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-cyan underline decoration-white/20 underline-offset-4 transition-colors break-words">
+                        {source.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
 
             {/* Tags Section */}
             {post.tags && post.tags.length > 0 && (

@@ -16,11 +16,13 @@ const ContactPage = () => {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage(null);
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -35,11 +37,11 @@ const ContactPage = () => {
         setFormData({ nome: '', email: '', telefone: '', assunto: '', mensagem: '' });
         setTimeout(() => setSubmitSuccess(false), 5000);
       } else {
-        alert('Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente.');
+        setErrorMessage('Ocorreu um erro ao processar sua requisição. Por favor, tente novamente ou fale conosco no WhatsApp.');
       }
     } catch (err) {
       console.error('Erro ao enviar contato:', err);
-      alert('Erro de conexão. Verifique sua rede e tente novamente.');
+      setErrorMessage('Erro de conexão. Verifique sua conexão à rede ou contate-nos via WhatsApp comercial.');
     } finally {
       setIsSubmitting(false);
     }
@@ -48,6 +50,7 @@ const ContactPage = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    if (errorMessage) setErrorMessage(null);
   };
 
   const handleFocus = (fieldName: string) => setFocusedField(fieldName);
@@ -154,12 +157,9 @@ const ContactPage = () => {
                   <FaMapMarkerAlt className="text-lg" />
                 </div>
                 <div>
-                  <span className="block text-xs font-mono text-gray-400 uppercase">Sede Corporativa</span>
+                  <span className="block text-xs font-mono text-gray-400 uppercase">Sede</span>
                   <span className="block text-white text-sm font-medium leading-snug mt-0.5">
-                    {companyData.address.street} - {companyData.address.neighborhood}
-                  </span>
-                  <span className="block text-gray-400 text-xs mt-0.5">
-                    {companyData.address.city} - {companyData.address.state}, CEP {companyData.address.zipCode}
+                    {companyData.address.city} - {companyData.address.state}
                   </span>
                   <span className="inline-block mt-2 px-2.5 py-1 rounded bg-brand-cyan/10 border border-brand-cyan/20 text-[10px] font-mono text-brand-cyan uppercase tracking-wider font-semibold">
                     Atuação em Todo o Brasil: Sudeste, Sul, Centro-Oeste e Nordeste
@@ -302,6 +302,28 @@ const ContactPage = () => {
                   >
                     {isSubmitting ? 'Transmitindo Requisição...' : 'Transmitir Requisição de Diagnóstico'}
                   </motion.button>
+
+                  {errorMessage && (
+                    <motion.div
+                      role="alert"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="p-3.5 bg-red-500/15 border border-red-500/30 rounded-lg text-red-300 text-xs font-mono mt-2 flex items-center justify-between gap-3"
+                    >
+                      <span className="flex-1 text-center sm:text-left">{errorMessage}</span>
+                      <button
+                        type="button"
+                        onClick={() => setErrorMessage(null)}
+                        className="p-1 rounded hover:bg-white/10 transition-colors text-current opacity-70 hover:opacity-100 flex-shrink-0"
+                        aria-label="Fechar mensagem de erro"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      </button>
+                    </motion.div>
+                  )}
                 </form>
               )}
             </AnimatePresence>

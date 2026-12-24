@@ -1,53 +1,27 @@
 import { MetadataRoute } from 'next';
-import { getAllBlogPosts } from '../data/blogPosts';
+import { getAllBlogPosts, parsePostDate } from '../data/blogPosts';
+import { getAllCases } from '../data/cases';
+import { getIndexableCities } from '../data/locationWorks';
+import { SITE_URL } from '../data/site';
+import { getAllSolutions } from '../data/solutions';
 
-function parseDate(dateStr: string): Date {
-  const parts = dateStr.split('/');
-  if (parts.length === 3) {
-    const day = parseInt(parts[0], 10);
-    const month = parseInt(parts[1], 10) - 1;
-    const year = parseInt(parts[2], 10);
-    const d = new Date(year, month, day);
-    if (!isNaN(d.getTime())) return d;
-  }
-  const d = new Date(dateStr);
-  return isNaN(d.getTime()) ? new Date() : d;
-}
-
+/**
+ * `lastModified` só aparece onde existe uma data real de atualização (os artigos). Informar a
+ * data do build em todas as páginas faz o Google passar a ignorar o campo no site inteiro.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://electrom.eng.br';
-  
-  const staticRoutes: Array<{
-    route: string;
-    priority: number;
-    changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
-  }> = [
-    { route: '', priority: 1.0, changeFrequency: 'weekly' },
-    { route: '/solucoes', priority: 0.9, changeFrequency: 'monthly' },
-    { route: '/cases', priority: 0.9, changeFrequency: 'monthly' },
-    { route: '/sobre', priority: 0.8, changeFrequency: 'monthly' },
-    { route: '/sustentabilidade', priority: 0.8, changeFrequency: 'monthly' },
-    { route: '/blog', priority: 0.9, changeFrequency: 'weekly' },
-    { route: '/contato', priority: 0.8, changeFrequency: 'monthly' },
-    { route: '/legal', priority: 0.4, changeFrequency: 'yearly' },
-    { route: '/legal/privacidade', priority: 0.3, changeFrequency: 'yearly' },
-    { route: '/legal/termos', priority: 0.3, changeFrequency: 'yearly' },
+  const posts = getAllBlogPosts();
+  const postDates = posts.map((post) => parsePostDate(post.updatedAt ?? post.date));
+  const latestPost = new Date(Math.max(...postDates.map((date) => date.getTime())));
+
+  const pages = ['', '/solucoes', '/cases', '/sobre', '/sustentabilidade', '/contato', '/legal/privacidade', '/legal/termos'];
+
+  return [
+    ...pages.map((path) => ({ url: `${SITE_URL}${path}` })),
+    { url: `${SITE_URL}/blog`, lastModified: latestPost },
+    ...posts.map((post, index) => ({ url: `${SITE_URL}/blog/${post.slug}`, lastModified: postDates[index] })),
+    ...getAllSolutions().map((solution) => ({ url: `${SITE_URL}/solucoes/${solution.slug}` })),
+    ...getAllCases().map((projectCase) => ({ url: `${SITE_URL}/cases/${projectCase.slug}` })),
+    ...getIndexableCities().map((city) => ({ url: `${SITE_URL}/obras/${city.slug}` })),
   ];
-
-  const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((item) => ({
-    url: `${baseUrl}${item.route}`,
-    lastModified: new Date(),
-    changeFrequency: item.changeFrequency,
-    priority: item.priority,
-  }));
-
-  const blogPosts = getAllBlogPosts();
-  const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: parseDate(post.date),
-    changeFrequency: 'monthly',
-    priority: post.featured ? 0.85 : 0.75,
-  }));
-
-  return [...staticEntries, ...blogEntries];
 }
