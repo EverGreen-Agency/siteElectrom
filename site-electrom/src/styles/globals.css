@@ -385,6 +385,16 @@
   transform: scale(1.02) !important;
 }
 
+/* Infográficos aparecem inteiros: o corte e o zoom das fotos esconderiam números */
+.blog-content-body .blog-inline-figure.infografico img {
+  max-height: none !important;
+  object-fit: contain !important;
+}
+
+.blog-content-body .blog-inline-figure.infografico:hover img {
+  transform: none !important;
+}
+
 .blog-content-body .blog-inline-figure figcaption {
   padding: 0.875rem 1.25rem !important;
   font-family: var(--font-mono, monospace) !important;
@@ -406,10 +416,26 @@
   display: inline-flex !important;
   align-items: center !important;
   gap: 0.35rem !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .blog-content-body .blog-inline-figure figcaption {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.375rem !important;
+  }
+
+  .blog-content-body th,
+  .blog-content-body td {
+    padding: 0.75rem !important;
+  }
 }
 
 /* Technical Data Tables */
 .blog-content-body table {
+  /* Palavras inteiras: se a tabela não couber, ela rola dentro da própria caixa. */
+  word-break: normal;
   width: 100% !important;
   border-collapse: collapse !important;
   margin: 2rem 0 !important;

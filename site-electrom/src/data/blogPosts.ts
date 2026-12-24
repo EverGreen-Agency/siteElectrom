@@ -1,10 +1,34 @@
+import type { FaqEntry } from './homeFaq';
+import { cabinePrimaria } from './posts/cabine-primaria';
+import { demandaContratada } from './posts/demanda-contratada';
+import { energiaReativa } from './posts/energia-reativa';
+import { energiaSolarValeAPena } from './posts/energia-solar-vale-a-pena';
+import { laudoSpda } from './posts/laudo-spda';
+import { tarifaHoraCerta } from './posts/tarifa-hora-certa';
+
+export interface BlogVideo {
+  src: string;
+  poster: string;
+  title: string;
+  description: string;
+  /** Duração no formato ISO 8601, por exemplo "PT1M32S". */
+  duration: string;
+  /** O que é falado no vídeo, em parágrafos. */
+  transcript: string[];
+}
+
 export interface BlogPostItem {
   id: number | string;
   slug: string;
   title: string;
+  /** Título curto (até 60 caracteres) para a aba e o resultado do Google. */
+  seoTitle?: string;
   excerpt: string;
   content: string;
+  /** Data de publicação, no formato dd/mm/aaaa. */
   date: string;
+  /** Data da última revisão técnica, no formato dd/mm/aaaa. Só muda quando o texto muda de verdade. */
+  updatedAt?: string;
   author: {
     name: string;
     role: string;
@@ -15,6 +39,8 @@ export interface BlogPostItem {
     name: string;
   };
   image: string;
+  /** Crédito exibido sobre a capa. Sem ele, a página informa que a imagem é ilustrativa. */
+  imageCredit?: string;
   readTime: string;
   tags: string[];
   featured?: boolean;
@@ -30,19 +56,40 @@ export interface BlogPostItem {
     value: string;
     description: string;
   }>;
+  faq?: FaqEntry[];
+  sources?: Array<{ title: string; url: string }>;
+  video?: BlogVideo;
 }
 
+/** Converte "dd/mm/aaaa" em data, às 8h de Brasília. */
+export function parsePostDate(date: string): Date {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(date);
+  const parsed = match ? new Date(`${match[3]}-${match[2]}-${match[1]}T08:00:00-03:00`) : new Date(NaN);
+  if (Number.isNaN(parsed.getTime())) {
+    throw new Error(`Data de artigo inválida: "${date}". Use dd/mm/aaaa.`);
+  }
+  return parsed;
+}
+
+// Os artigos novos ficam um por arquivo em ./posts. A ordem desta lista é a ordem de exibição no blog e na home.
 export const blogPostsData: BlogPostItem[] = [
+  tarifaHoraCerta,
+  energiaSolarValeAPena,
+  demandaContratada,
+  cabinePrimaria,
+  energiaReativa,
+  laudoSpda,
   {
     id: 'art-bess-solar-acl-2026',
     slug: 'autoproducao-solar-bess-mercado-livre-industria',
     title: 'Autoprodução Solar, BESS e Mercado Livre de Energia: A Tríade da Blindagem Tarifária Industrial',
+    seoTitle: 'Energia solar, baterias e mercado livre para indústrias',
     excerpt: 'Descubra como indústrias estão integrando usinas solares, sistemas de baterias BESS (Lei 15.269/2025) e o Mercado Livre (ACL) para economizar até 85% e mitigar riscos de apagão.',
     date: '11/09/2026',
     readTime: '8 min de leitura',
     author: {
-      name: 'Eng. Roberto Moreira',
-      role: 'Diretor Técnico de Engenharia | ElectROM',
+      name: 'Equipe de Engenharia ElectROM',
+      role: 'Engenharia de Energias',
       avatar: '/ElectROM - Horizontal.png'
     },
     category: {
@@ -143,222 +190,16 @@ export const blogPostsData: BlogPostItem[] = [
     `
   },
   {
-    id: 'art-laudo-spda-nr10-2026',
-    slug: 'laudo-spda-nbr5419-prontuario-nr10-industria',
-    title: 'Laudo de SPDA (NBR 5419) e Prontuário NR-10: As Obrigações que Blindam sua Empresa de Sinistros e Multas',
-    excerpt: 'Compreenda a periodicidade técnica, exigências das seguradoras e responsabilidades legais de manter laudos periciais de aterramento, para-raios e prontuário elétrico em dia.',
-    date: '11/09/2026',
-    readTime: '5 min de leitura',
-    author: {
-      name: 'Equipe Técnica ElectROM',
-      role: 'Engenharia de Segurança & Laudos Elétricos',
-      avatar: '/ElectROM - Horizontal.png'
-    },
-    category: {
-      id: 'engenharia-de-energias',
-      name: 'Engenharia de Energias'
-    },
-    image: '/blog/spda-laudo-eletrico.jpg',
-    tags: ['Laudo SPDA', 'NBR 5419', 'NR-10', 'Prontuário Elétrico', 'Segurança do Trabalho', 'Seguros'],
-    featured: false,
-    status: 'published',
-    tableOfContents: [
-      { id: 'risco-seguradoras', title: '1. O Risco de Recusa de Cobertura por Seguradoras' },
-      { id: 'nbr-5419-exigencias', title: '2. Periodicidades e Exigências da NBR 5419:2015' },
-      { id: 'prontuario-nr10', title: '3. O que deve Constar no Prontuário NR-10' },
-      { id: 'termografia-preventiva', title: '4. Termografia Infravermelha em Painéis Elétricos' },
-      { id: 'conclusao-conformidade', title: '5. Diagnóstico e Regularização Técnica' }
-    ],
-    keyTakeaways: [
-      'Seguradoras negam indenizações de incêndios ou queima de motores se o laudo de SPDA estiver vencido ou sem ART do CREA.',
-      'A NBR 5419:2015 exige inspeção visual semestral e medição completa de continuidade a cada 1 ano (inflamáveis) ou 3 anos (demais indústrias).',
-      'O Prontuário das Instalações Elétricas da NR-10 é compulsório para todas as unidades com potência instalada acima de 75 kW.',
-      'A inspeção termográfica periódica detecta pontos quentes e previne arcos elétricos destrutivos antes que ocorram falhas.'
-    ],
-    metrics: [
-      { label: 'Exigência NR-10', value: '> 75 kW', description: 'Potência instalada mínima para obrigatoriedade do prontuário' },
-      { label: 'Inspeção SPDA', value: '1 a 3 Anos', description: 'Intervalo máximo para medição de continuidade das descidas' },
-      { label: 'Proteção Jurídica', value: '100% ART', description: 'Laudo pericial com responsabilidade técnica registrada no CREA' }
-    ],
-    content: `
-      <p class="lead">Para gestores industriais, diretores de operações e responsáveis por facilities, a conformidade das instalações elétricas vai muito além de evitar multas trabalhistas: trata-se de garantir a <strong>segurança da vida humana</strong>, a <strong>continuidade da produção</strong> e a <strong>cobertura financeira das apólices de seguro patrimonial</strong>.</p>
-
-      <h2 id="risco-seguradoras">1. O Risco de Recusa de Cobertura por Seguradoras</h2>
-      <p>Em caso de sinistro decorrente de descarga atmosférica (raio), curto-circuito ou princípio de incêndio em transformadores e quadros de distribuição, os peritos das companhias seguradoras solicitam imediatamente dois documentos:</p>
-      <ul>
-        <li>O <strong>Laudo de Inspeção do SPDA</strong> atualizado de acordo com a norma ABNT NBR 5419:2015 com respectiva Anotação de Responsabilidade Técnica (ART).</li>
-        <li>O <strong>Prontuário das Instalações Elétricas (NR-10)</strong> com diagramas unifilares e inspeção termográfica.</li>
-      </ul>
-      <p>A ausência desses documentos ou a apresentação de laudos com prazo de validade expirado configura agravamento intencional do risco, ensejando a <strong>negativa sumária da indenização</strong>.</p>
-
-      <h2 id="nbr-5419-exigencias">2. Periodicidades e Exigências da NBR 5419:2015</h2>
-      <p>A norma brasileira para proteção contra raios divide as inspeções em duas modalidades obrigatórias:</p>
-      <ol>
-        <li><strong>Inspeções Visuais (Semestrais):</strong> Identificação de cabos soltos, corrosão eletroquímica nos captores e conexões rompidas por reformas mecânicas no telhado.</li>
-        <li><strong>Inspeções Periódicas Completas:</strong>
-          <ul>
-            <li><strong>A cada 1 ano:</strong> Para instalações com risco de explosão (químicas, postos de combustíveis, silos de grãos com pó inflamável e depósitos de munição).</li>
-            <li><strong>A cada 3 anos:</strong> Para as demais plantas industriais, galpões logísticos, edifícios comerciais e hospitalares.</li>
-          </ul>
-        </li>
-      </ol>
-
-      <h2 id="prontuario-nr10">3. O que deve Constar no Prontuário NR-10</h2>
-      <p>O item 10.2.4 da Norma Regulamentadora nº 10 estipula que toda empresa com carga instalada superior a 75 kW deve manter um prontuário organizado contendo:</p>
-      <ul>
-        <li>Diagramas unifilares atualizados com especificações do sistema de aterramento e dispositivos de proteção.</li>
-        <li>Relatório Técnico das Inspeções (RTI) apontando inconformidades e plano de ação corretivo.</li>
-        <li>Comprovantes de qualificação, habilitação e autorização dos profissionais eletricistas.</li>
-        <li>Certificados de calibração de instrumentos de teste e laudos dos equipamentos de proteção individual (EPIs) e coletiva (EPCs).</li>
-      </ul>
-
-      <h2 id="termografia-preventiva">4. Termografia Infravermelha em Painéis Elétricos</h2>
-      <p>A termografia é uma tecnologia preditiva indispensável. Utilizando câmeras infravermelhas com sensor microbolômetro calibrado, os engenheiros da ElectROM detectam conexões frouxas, oxidação em barramentos e sobrecargas térmicas invisíveis a olho nu, permitindo o reaperto programado antes que ocorra arco elétrico ou queima de disjuntores gerais.</p>
-
-      <figure class="blog-inline-figure">
-        <img src="/obras/QuadroDistribuicao.png" alt="Inspeção Técnica de Quadro Geral de Baixa Tensão (QGBT) e Proteção contra Surtos" />
-        <figcaption>
-          <span>Figura 1: Painel QGBT industrial com proteção de seletividade e ensaios periódicos de continuidade de aterramento</span>
-          <span class="tag">Conformidade NBR 5419</span>
-        </figcaption>
-      </figure>
-
-      <h2 id="conclusao-conformidade">5. Diagnóstico e Regularização Técnica</h2>
-      <p>A <strong>ElectROM Engenharia</strong> emite laudos periciais de SPDA, aterramento e NR-10 com instrumentos de ponta aferidos pelo INMETRO (terrômetros, micro-ohmímetros e termovisores) e ART recolhida junto ao CREA, garantindo total tranquilidade perante auditorias, fiscalizações e seguradoras. Conheça também nossas <a href="/solucoes" class="text-brand-cyan hover:underline font-medium">soluções completas em média e baixa tensão</a>, veja nosso artigo sobre <a href="/blog/retrofit-cabine-primaria-termografia-preventiva" class="text-brand-cyan hover:underline font-medium">termografia preditiva em cabines primárias</a> ou <a href="/contato" class="text-brand-cyan hover:underline font-semibold">entre em contato para agendar uma auditoria técnica</a>.</p>
-    `
-  },
-  {
-    id: 6,
-    slug: 'energia-solar-vale-a-pena-2025-numeros-reais',
-    title: 'Energia Solar Vale a Pena em 2025? Análise Completa com Números Reais',
-    excerpt: 'Descubra se energia solar vale a pena em 2025: custos médios, economia, payback por perfil de consumo e case real de indústria metalúrgica atendida pela ElectROM.',
-    date: '24/05/2025',
-    readTime: '5 min de leitura',
-    author: {
-      name: 'Eng. Roberto Moreira',
-      role: 'Diretor Técnico de Engenharia | ElectROM',
-      avatar: '/ElectROM - Horizontal.png'
-    },
-    category: {
-      id: 'energias-renovaveis',
-      name: 'Energias Renováveis'
-    },
-    image: '/blog/solar-roi-analise.jpg',
-    tags: ['Energia Solar', 'Payback', 'ROI Solar', 'Indústria', 'Economia de Energia'],
-    featured: false,
-    status: 'published',
-    tableOfContents: [
-      { id: 'cenario-atual', title: '1. O Cenário Atual da Energia Solar no Brasil' },
-      { id: 'analise-financeira', title: '2. Análise Financeira por Perfil de Consumo' },
-      { id: 'case-metalurgica', title: '3. Case Real ElectROM: Indústria Metalúrgica' },
-      { id: 'fatores-roi', title: '4. Fatores que Influenciam o ROI' },
-      { id: 'conclusao-momento', title: '5. Conclusão: O Momento do Investimento' }
-    ],
-    keyTakeaways: [
-      'Queda de 85% no custo de equipamentos fotovoltaicos nos últimos 10 anos frente a aumentos constantes das tarifas convencionais.',
-      'Payback industrial médio entre 3 e 4 anos com vida útil dos ativos superior a 25 anos.',
-      'Case ElectROM em indústria metalúrgica em SP: economia de R$ 5.200/mês e 180 toneladas de CO2 evitadas.',
-      'Mais de 25 anos e 451 obras entregues garantem dimensionamento elétrico otimizado e seguro.'
-    ],
-    metrics: [
-      { label: 'Redução Módulos', value: '-85%', description: 'Queda no custo de aquisição da tecnologia solar em 10 anos' },
-      { label: 'Payback Indústria', value: '3 a 4 Anos', description: 'Amortização do capital investido para consumo > 5.000 kWh/mês' },
-      { label: 'Economia em 25 Anos', value: 'Até R$ 2.2M', description: 'Economia acumulada estimada para plantas industriais' }
-    ],
-    content: `
-      <p class="lead">Com mais de 25 anos atuando no mercado de engenharia energética e mais de 1.800 clientes atendidos, a ElectROM possui uma visão privilegiada sobre o real impacto da energia solar no orçamento de residências, comércios e indústrias. Em 2025, a pergunta que mais recebemos de diretores e gestores é: <strong>energia solar realmente ainda vale a pena?</strong></p>
-
-      <p>A resposta técnica e financeira é categórica: <strong>sim, e mais do que nunca</strong>. Abaixo, detalhamos os números consolidados e dados auditados de nossas obras.</p>
-
-      <h2 id="cenario-atual">1. O Cenário Atual da Energia Solar no Brasil</h2>
-      <p>O Brasil ultrapassou a marca de 24 GW de potência instalada em geração distribuída. Esse crescimento expressivo decorre de pilares macroeconômicos claros:</p>
-      <ul>
-        <li>Redução acumulada de 85% no preço de painéis fotovoltaicos na última década;</li>
-        <li>Aumento sistemático e sazonalidade de bandeiras tarifárias nas distribuidoras;</li>
-        <li>Módulos solares com tecnologia N-Type TOPCon de maior eficiência por metro quadrado;</li>
-        <li>Marco legal consolidado da Lei nº 14.300/2022 trazendo previsibilidade de longo prazo.</li>
-      </ul>
-
-      <h2 id="analise-financeira">2. Análise Financeira por Perfil de Consumo</h2>
-      <p>Com base em nossa experiência de engenharia em mais de 451 obras entregues, apresentamos as faixas de referência:</p>
-
-      <div class="overflow-x-auto my-6">
-        <table class="w-full text-left border-collapse border border-white/10 text-sm">
-          <thead>
-            <tr class="bg-white/5 text-brand-cyan">
-              <th class="p-3 border border-white/10">Perfil / Consumo</th>
-              <th class="p-3 border border-white/10">Investimento Médio</th>
-              <th class="p-3 border border-white/10">Economia Mensal</th>
-              <th class="p-3 border border-white/10">Payback Estimado</th>
-              <th class="p-3 border border-white/10">Economia em 25 Anos</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="p-3 border border-white/10 font-semibold">Residência (500 kWh/mês)</td>
-              <td class="p-3 border border-white/10">R$ 25.000 a R$ 35.000</td>
-              <td class="p-3 border border-white/10">R$ 400 a R$ 600</td>
-              <td class="p-3 border border-white/10">4 a 6 anos</td>
-              <td class="p-3 border border-white/10 font-bold text-brand-cyan">R$ 180.000 a R$ 250.000</td>
-            </tr>
-            <tr>
-              <td class="p-3 border border-white/10 font-semibold">Comércio (1.500 kWh/mês)</td>
-              <td class="p-3 border border-white/10">R$ 60.000 a R$ 80.000</td>
-              <td class="p-3 border border-white/10">R$ 1.200 a R$ 1.800</td>
-              <td class="p-3 border border-white/10">3 a 5 anos</td>
-              <td class="p-3 border border-white/10 font-bold text-brand-cyan">R$ 450.000 a R$ 650.000</td>
-            </tr>
-            <tr>
-              <td class="p-3 border border-white/10 font-semibold">Indústria (5.000+ kWh/mês)</td>
-              <td class="p-3 border border-white/10">R$ 180.000 a R$ 250.000</td>
-              <td class="p-3 border border-white/10">R$ 4.000 a R$ 6.000</td>
-              <td class="p-3 border border-white/10">3 a 4 anos</td>
-              <td class="p-3 border border-white/10 font-bold text-brand-cyan">R$ 1.500.000 a R$ 2.200.000</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2 id="case-metalurgica">3. Case Real ElectROM: Indústria Metalúrgica</h2>
-      <p>Um dos cases mais representativos do nosso portfólio industrial localiza-se na Região Metropolitana de São Paulo. A empresa investiu em um sistema fotovoltaico de <strong>150 kWp</strong> conectado à cabine primária existente.</p>
-      
-      <p><strong>Resultados após 24 meses de operação:</strong></p>
-      <ul>
-        <li><strong>Economia mensal média:</strong> R$ 5.200,00 diretamente abatidos na fatura;</li>
-        <li><strong>ROI acumulado:</strong> 57% do capital investido já amortizado;</li>
-        <li><strong>Impacto ambiental rastreável:</strong> 180 toneladas de CO2 evitadas no balanço ESG da empresa.</li>
-      </ul>
-
-      <figure class="blog-inline-figure">
-        <img src="/obras/SmartFitSolar.png" alt="Usina Fotovoltaica Comercial e Industrial Turn-Key Instalada pela ElectROM Engenharia" />
-        <figcaption>
-          <span>Figura 1: Sistema fotovoltaico comercial de alta performance com amortização de capital em 3,2 anos</span>
-          <span class="tag">Case Real ElectROM</span>
-        </figcaption>
-      </figure>
-
-      <h2 id="fatores-roi">4. Fatores que Influenciam o ROI</h2>
-      <p>O retorno de investimento de uma planta solar depende de rigor na engenharia de projeto:</p>
-      <ul>
-        <li><strong>Qualidade dos Inversores e Módulos:</strong> Inversores com eficiência acima de 98.5% e módulos com baixo coeficiente térmico reduzem perdas em dias de calor excessivo;</li>
-        <li><strong>Análise Estrutural e Sombreamento:</strong> Termografia aérea e estudo de cargas estruturais em telhados de galpões fabris;</li>
-        <li><strong>Integração com Cabine Primária:</strong> Proteção de paralelismo e estudo de fluxo de carga para evitar desarmes intempestivos.</li>
-      </ul>
-
-      <h2 id="conclusao-momento">5. Conclusão: O Momento do Investimento</h2>
-      <p>Com as projeções tarifárias das concessionárias e o custo competitivo dos equipamentos, a questão estratégica para gestores não é se a energia solar compensa, mas sim quanto custo desnecessário sua empresa continuará pagando a cada mês de adiamento. Explore nossos <a href="/cases" class="text-brand-cyan hover:underline font-medium">cases de usinas solares homologadas</a> ou <a href="/contato" class="text-brand-cyan hover:underline font-semibold">solicite um estudo preliminar de viabilidade e payback para a sua planta</a>.</p>
-    `
-  },
-  {
     id: 1,
     slug: 'energia-solar-setor-industrial',
     title: 'Como a Energia Solar está Transformando o Setor Industrial e Reduzindo Custos',
+    seoTitle: 'Energia solar industrial: como reduz o custo da fábrica',
     excerpt: 'Descubra como indústrias e grandes empresas estão reduzindo até 40% dos custos operacionais de eletricidade e mitigando pegada de carbono com sistemas fotovoltaicos de alta potência.',
     date: '15/03/2024',
     readTime: '6 min de leitura',
     author: {
-      name: 'Eng. Roberto Moreira',
-      role: 'Diretor Técnico de Engenharia | ElectROM',
+      name: 'Equipe de Engenharia ElectROM',
+      role: 'Engenharia de Energias',
       avatar: '/ElectROM - Horizontal.png'
     },
     category: {
@@ -366,6 +207,7 @@ export const blogPostsData: BlogPostItem[] = [
       name: 'Energias Renováveis'
     },
     image: '/obras/UsinaCipoGuacu/IMG_20190714_112159631_HDR.jpg',
+    imageCredit: 'Foto: arquivo ElectROM',
     tags: ['Energia Solar', 'Geração Distribuída', 'Indústria 4.0', 'Sustentabilidade', 'Redução de Custos'],
     featured: false,
     tableOfContents: [
@@ -438,6 +280,7 @@ export const blogPostsData: BlogPostItem[] = [
     id: 2,
     slug: 'tendencias-eficiencia-energetica-2024',
     title: '5 Tendências em Eficiência Energética para a Indústria em 2024/2025',
+    seoTitle: '5 tendências de eficiência energética na indústria',
     excerpt: 'Conheça as principais estratégias de conservação energética, retrofit de motores elétricos IE4/IE5, automação inteligente e mitigação de perdas térmicas.',
     date: '10/03/2024',
     readTime: '7 min de leitura',
@@ -579,6 +422,7 @@ export const blogPostsData: BlogPostItem[] = [
     id: 'ed-04',
     slug: 'mercado-livre-varejo-agente-varejista-ccee',
     title: 'Mercado Livre de Energia para Varejo e Pequena Indústria: O Papel do Agente Varejista da CCEE',
+    seoTitle: 'Agente varejista da CCEE: o que é e para quem serve',
     excerpt: 'Descubra como pequenas indústrias e redes varejistas do Grupo A estão migrando para o ACL sem riscos operacionais através de comercializadoras varejistas credenciadas na CCEE.',
     date: '15/09/2026',
     readTime: '7 min de leitura',
@@ -649,6 +493,7 @@ export const blogPostsData: BlogPostItem[] = [
     id: 'ed-05',
     slug: 'retrofit-cabine-primaria-termografia-preventiva',
     title: 'Retrofit de Cabines Primárias e Transformadores: Maximização da Vida Útil e Eliminação de Paradas',
+    seoTitle: 'Retrofit de cabine primária: quando vale a pena',
     excerpt: 'Saiba como o retrofit de subestações de média tensão e a manutenção preditiva com termografia infravermelha previnem acidentes e economizam até 60% frente à compra de ativos novos.',
     date: '08/09/2026',
     readTime: '6 min de leitura',
@@ -662,6 +507,7 @@ export const blogPostsData: BlogPostItem[] = [
       name: 'Média e Baixa Tensão'
     },
     image: '/obras/EstruturaTensao.jpeg',
+    imageCredit: 'Foto: arquivo ElectROM',
     tags: ['Cabine Primária', 'Retrofit', 'Subestação', 'Termografia', 'Transformadores'],
     featured: false,
     status: 'published',
@@ -714,12 +560,13 @@ export const blogPostsData: BlogPostItem[] = [
     id: 'ed-06',
     slug: 'energia-solar-agronegocio-irrigantes-silos',
     title: 'Energia Solar no Agronegócio: Como Silos e Irrigantes Reduzem em até 70% o Custo Tarifário Rural',
+    seoTitle: 'Energia solar no agronegócio: irrigação e silos',
     excerpt: 'Descubra como fazendas, silos de secagem e produtores de irrigação por pivô central estão conquistando autossuficiência e blindagem energética com usinas fotovoltaicas dedicadas.',
     date: '01/09/2026',
     readTime: '8 min de leitura',
     author: {
-      name: 'Eng. Roberto Moreira',
-      role: 'Diretor Técnico de Engenharia | ElectROM',
+      name: 'Equipe de Engenharia ElectROM',
+      role: 'Engenharia de Energias',
       avatar: '/ElectROM - Horizontal.png'
     },
     category: {
@@ -779,6 +626,7 @@ export const blogPostsData: BlogPostItem[] = [
     id: 'ed-07',
     slug: 'abertura-baixa-tensao-guia-gestor-comercial',
     title: 'Abertura do Mercado Livre para Baixa Tensão (Decreto 13.097): O Guia do Gestor Comercial',
+    seoTitle: 'Mercado livre na baixa tensão: quando começa e como migrar',
     excerpt: 'Compreenda o cronograma oficial de abertura do mercado de eletricidade para pequenos comércios e clínicas e saiba como se posicionar estrategicamente.',
     date: '25/08/2026',
     readTime: '5 min de leitura',
@@ -845,8 +693,9 @@ export const blogAliasesMap: Record<string, string> = {
   'como-reduzir-custos-com-energia-solar': 'energia-solar-setor-industrial',
   'eficiencia-energetica-tendencias': 'tendencias-eficiencia-energetica-2024',
   'mercado-livre-guia-migracao': 'sustentabilidade-futuro-energia',
-  'como-montar-sua-primeira-maquina-de-vendas-com-zero-equipe-eg-growth': 'energia-solar-vale-a-pena-2025-numeros-reais',
-  'energia-solar-vale-a-pena-2025': 'energia-solar-vale-a-pena-2025-numeros-reais',
+  'como-montar-sua-primeira-maquina-de-vendas-com-zero-equipe-eg-growth': 'energia-solar-vale-a-pena',
+  'energia-solar-vale-a-pena-2025': 'energia-solar-vale-a-pena',
+  'energia-solar-vale-a-pena-2025-numeros-reais': 'energia-solar-vale-a-pena',
   'spda-nbr-5419-laudo-nr10-industria-seguranca': 'laudo-spda-nbr5419-prontuario-nr10-industria',
   'laudo-spda-nbr-5419': 'laudo-spda-nbr5419-prontuario-nr10-industria',
   'mercado-livre-baixa-tensao-pme-cronograma-2026-2028': 'abertura-baixa-tensao-guia-gestor-comercial',
