@@ -1,5 +1,8 @@
 import { MetadataRoute } from 'next';
 import { getAllBlogPosts } from '../data/blogPosts';
+import { getAllSolutions } from '../data/solutions';
+import { getAllCases } from '../data/cases';
+import { getTopCitiesForPSEO } from '../data/locationWorks';
 
 function parseDate(dateStr: string): Date {
   const parts = dateStr.split('/');
@@ -41,6 +44,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: item.priority,
   }));
 
+  const solutions = getAllSolutions();
+  const solutionEntries: MetadataRoute.Sitemap = solutions.map((s) => ({
+    url: `${baseUrl}/solucoes/${s.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
+
+  const cases = getAllCases();
+  const caseEntries: MetadataRoute.Sitemap = cases.map((c) => ({
+    url: `${baseUrl}/cases/${c.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  const topCities = getTopCitiesForPSEO(50);
+  const cityEntries: MetadataRoute.Sitemap = topCities.map((city) => ({
+    url: `${baseUrl}/obras/${city.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
+
   const blogPosts = getAllBlogPosts();
   const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
@@ -49,5 +76,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: post.featured ? 0.85 : 0.75,
   }));
 
-  return [...staticEntries, ...blogEntries];
+  return [...staticEntries, ...solutionEntries, ...caseEntries, ...cityEntries, ...blogEntries];
 }

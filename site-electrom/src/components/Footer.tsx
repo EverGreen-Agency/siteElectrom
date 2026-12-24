@@ -24,11 +24,11 @@ export default function Footer() {
     {
       title: "Soluções",
       links: [
-        { name: "Energia Solar", href: "/solucoes" },
-        { name: "Eficiência Energética", href: "/solucoes" },
-        { name: "Média & Baixa Tensão", href: "/solucoes" },
-        { name: "Mercado Livre (ACL)", href: "/solucoes" },
-        { name: "Gerenciamento de Obras", href: "/solucoes" },
+        { name: "Energia Solar & Renováveis", href: "/solucoes/energias-renovaveis" },
+        { name: "Eficiência Energética", href: "/solucoes/engenharia-de-energias" },
+        { name: "Média & Baixa Tensão", href: "/solucoes/media-e-baixa-tensao" },
+        { name: "Mercado Livre (ACL)", href: "/solucoes/consultoria-de-energia" },
+        { name: "Gerenciamento de Obras", href: "/solucoes/gerenciamento-de-obras" },
       ]
     },
     {

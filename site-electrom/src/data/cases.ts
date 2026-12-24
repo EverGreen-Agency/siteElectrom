@@ -5,6 +5,7 @@ export interface CaseMetric {
 
 export interface ProjectCase {
   id: number;
+  slug: string;
   title: string;
   category: string;
   segmento: string;
@@ -32,6 +33,7 @@ export interface ProjectCase {
 export const casesData: ProjectCase[] = [
   {
     id: 1,
+    slug: 'usina-solar-recanto-sao-luiz',
     title: 'Usina Solar - Recanto São Luiz',
     category: 'Energias Renováveis',
     segmento: 'industrial',
@@ -69,6 +71,7 @@ export const casesData: ProjectCase[] = [
   },
   {
     id: 2,
+    slug: 'usina-smart-fit-embu-guacu',
     title: 'Usina José Simões - Smart Fit Embu Guaçu',
     category: 'Energias Renováveis',
     segmento: 'comercial',
@@ -105,6 +108,7 @@ export const casesData: ProjectCase[] = [
   },
   {
     id: 5,
+    slug: 'cabine-pintura-embraer',
     title: 'Cabine de Pintura EMBRAER',
     category: 'Gerenciamento de Obras',
     segmento: 'industrial',
@@ -140,6 +144,7 @@ export const casesData: ProjectCase[] = [
   },
   {
     id: 7,
+    slug: 'reservatorios-riviera-sao-lourenco',
     title: 'Reservatórios de Grande Porte - Riviera São Lourenço',
     category: 'Gerenciamento de Obras',
     segmento: 'industrial',
@@ -175,6 +180,7 @@ export const casesData: ProjectCase[] = [
   },
   {
     id: 9,
+    slug: 'cargill-agricola',
     title: 'Cargill Agrícola',
     category: 'Engenharia de Energias',
     segmento: 'industrial',
@@ -219,6 +225,10 @@ export function getFeaturedCases(): ProjectCase[] {
 
 export function getCaseById(id: number): ProjectCase | undefined {
   return casesData.find(c => c.id === id);
+}
+
+export function getCaseBySlug(slug: string): ProjectCase | undefined {
+  return casesData.find(c => c.slug === slug || String(c.id) === slug);
 }
 
 export function getCasesByCategory(category: string): ProjectCase[] {

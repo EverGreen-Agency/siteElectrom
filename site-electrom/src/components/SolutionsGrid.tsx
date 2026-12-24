@@ -2,9 +2,11 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 export interface SolutionItem {
   title: string;
+  slug: string;
   headline: string;
   description: string;
   bullets: string[];
@@ -15,6 +17,7 @@ export interface SolutionItem {
 const solutions: SolutionItem[] = [
   {
     title: 'Energias Renováveis',
+    slug: 'energias-renovaveis',
     headline: 'Geração própria e energia limpa',
     description: 'Engenharia completa de usinas fotovoltaicas industriais e comerciais, estações de carregamento veicular (VE) e autonomia energética.',
     bullets: ['Usinas fotovoltaicas (telhado e solo)', 'Estações de recarga veicular (VE)', 'Estudos de viabilidade e geração', 'Projetos Turnkey (EPC) integrados'],
@@ -27,6 +30,7 @@ const solutions: SolutionItem[] = [
   },
   {
     title: 'Engenharia de Energias',
+    slug: 'engenharia-de-energias',
     headline: 'Redução de perdas e eficiência',
     description: 'Diagnósticos completos de consumo, conservação de energia e mitigação de perdas elétricas e térmicas industriais.',
     bullets: ['Auditorias energéticas industriais', 'Análise termográfica preventiva', 'Retrofit de motores IE4/IE5 e iluminação', 'Projetos de conservação térmica'],
@@ -40,6 +44,7 @@ const solutions: SolutionItem[] = [
   },
   {
     title: 'Consultoria de Energia',
+    slug: 'consultoria-de-energia',
     headline: 'Inteligência tarifária e mercado livre',
     description: 'Estratégias de portabilidade para o Mercado Livre de Energia (ACL), gestão de contratos e redução drástica de custos.',
     bullets: ['Migração ao Mercado Livre (ACL)', 'Auditoria contínua de faturas e tarifas', 'Gestão de Créditos de Carbono', 'Viabilidade para Geração Distribuída'],
@@ -52,6 +57,7 @@ const solutions: SolutionItem[] = [
   },
   {
     title: 'Média e Baixa Tensão',
+    slug: 'media-e-baixa-tensao',
     headline: 'Infraestrutura e conformidade',
     description: 'Projetos elétricos complexos, montagem de entrada, cabines primárias e laudos normativos.',
     bullets: ['Cabines primárias', 'Painéis elétricos inteligentes', 'Sistemas SPDA e proteção de surtos', 'Laudos de conformidade NBR 5410/14039'],
@@ -64,6 +70,7 @@ const solutions: SolutionItem[] = [
   },
   {
     title: 'Gerenciamento de Obras',
+    slug: 'gerenciamento-de-obras',
     headline: 'Gestão integrada de engenharia',
     description: 'Coordenação técnica ponta a ponta de instalações elétricas, civis e utilidades com engenheiros residentes no local.',
     bullets: ['Fiscalização civil, elétrica e estruturas', 'Planejamento e coordenação de utilidades', 'Engenheiros residentes no local', 'Documentação As-Built e termos de entrega'],
@@ -137,15 +144,15 @@ export default function SolutionsGrid() {
                 </ul>
               </div>
 
-              <a 
-                href="#contato" 
+              <Link 
+                href={`/solucoes/${sol.slug}`} 
                 className="w-full py-2.5 rounded-lg border border-white/10 bg-white/5 hover:bg-brand-blue hover:text-brand-petrol text-xs font-semibold text-white tracking-wider uppercase transition-all flex items-center justify-center gap-2 group-hover:border-brand-blue/30"
               >
-                Saiba Mais
+                <span>Conhecer Solução</span>
                 <svg className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
-              </a>
+              </Link>
             </motion.div>
           ))}
         </div>
